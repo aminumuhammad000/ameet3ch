@@ -2852,4 +2852,19 @@ nav a.nav:hover {
   }
 }
 
+/* Future Blog Advertisement Container (Reserved for AdSense placements) */
+.blog-ad-slot {
+  margin: 32px auto;
+  padding: 12px 0;
+  max-width: 100%;
+  text-align: center;
+  overflow: hidden;
+}
+
+.blog-ad-slot:empty {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+
 
