@@ -214,4 +214,55 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // ── 7. Blog Hub Live Search ──
+    const searchInput = document.getElementById('blog-search-input');
+    const searchClear = document.getElementById('blog-search-clear');
+    const searchStatus = document.getElementById('blog-search-status');
+    const noResults = document.getElementById('blog-no-results');
+    const resetSearchBtn = document.getElementById('blog-reset-search');
+    const blogCards = Array.from(document.querySelectorAll('#blog-grid .blog-card'));
+
+    if (searchInput && blogCards.length > 0) {
+        const filterArticles = () => {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            blogCards.forEach(card => {
+                const title = card.querySelector('.blog-card-title')?.textContent.toLowerCase() || '';
+                const badge = card.querySelector('.blog-card-badge')?.textContent.toLowerCase() || '';
+                const desc = card.querySelector('.blog-card-desc')?.textContent.toLowerCase() || '';
+                const matches = !query || title.includes(query) || badge.includes(query) || desc.includes(query);
+
+                card.hidden = !matches;
+                if (matches) visibleCount++;
+            });
+
+            if (searchClear) {
+                searchClear.hidden = query.length === 0;
+            }
+            if (noResults) {
+                noResults.hidden = visibleCount > 0;
+            }
+            if (searchStatus) {
+                if (!query) {
+                    searchStatus.textContent = `Showing all ${blogCards.length} articles`;
+                } else if (visibleCount === 1) {
+                    searchStatus.textContent = `1 article found for "${searchInput.value.trim()}"`;
+                } else {
+                    searchStatus.textContent = `${visibleCount} articles found for "${searchInput.value.trim()}"`;
+                }
+            }
+        };
+
+        const resetSearch = () => {
+            searchInput.value = '';
+            filterArticles();
+            searchInput.focus();
+        };
+
+        searchInput.addEventListener('input', filterArticles);
+        if (searchClear) searchClear.addEventListener('click', resetSearch);
+        if (resetSearchBtn) resetSearchBtn.addEventListener('click', resetSearch);
+    }
 });
