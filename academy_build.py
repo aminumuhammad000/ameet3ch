@@ -355,9 +355,6 @@ def build_academy_landing():
     <section class="academy-hero">
         <div class="academy-hero-inner">
             <div class="academy-hero-content">
-                <div class="academy-pill">
-                    <i class="fa-solid fa-graduation-cap"></i> Free Open-Access Business &amp; Economics Education
-                </div>
                 <h1>Master Commercial Strategy, <span>Finance, &amp; Economics</span></h1>
                 <p>
                     Practical lessons on opportunity cost, break-even math, unit economics, and competitive strategy for decision makers across Africa.
