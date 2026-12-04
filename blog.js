@@ -266,4 +266,60 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchClear) searchClear.addEventListener('click', resetSearch);
         if (resetSearchBtn) resetSearchBtn.addEventListener('click', resetSearch);
     }
+
+    // ── 8. Collapsible Article Outline (Shrink to Icon & Expand) ──
+    const tocCards = Array.from(document.querySelectorAll('.toc-card, .toc-widget, .toc-desktop-widget'));
+    const hasMobileTocAccordion = Boolean(document.querySelector('.toc-mobile-container'));
+
+    if (window.innerWidth <= 1024) {
+        document.querySelectorAll('.toc-details[open]').forEach(details => {
+            details.removeAttribute('open');
+        });
+    }
+
+    tocCards.forEach(card => {
+        const list = card.querySelector('ul, .toc-list, .toc-sidebar-list');
+        const heading = card.querySelector('.toc-title, h3, h4');
+        if (!list || !heading) return;
+
+        if (!hasMobileTocAccordion) {
+            card.classList.add('toc-card--mobile-visible');
+        }
+
+        const headerBar = document.createElement('div');
+        headerBar.className = 'toc-card-header-bar';
+
+        const icon = heading.querySelector('i');
+        const labelText = heading.textContent.trim();
+        heading.textContent = '';
+        if (icon) heading.appendChild(icon);
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'toc-header-label';
+        labelSpan.textContent = labelText;
+        heading.appendChild(labelSpan);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'toc-toggle-btn';
+        toggleBtn.setAttribute('aria-label', 'Toggle Article Outline');
+
+        const setCollapsed = (collapsed) => {
+            card.classList.toggle('is-collapsed', collapsed);
+            toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+            toggleBtn.title = collapsed ? 'Expand Article Outline' : 'Shrink Article Outline';
+            toggleBtn.innerHTML = collapsed
+                ? '<i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-compress" aria-hidden="true"></i>';
+        };
+
+        toggleBtn.addEventListener('click', () => {
+            setCollapsed(!card.classList.contains('is-collapsed'));
+        });
+
+        heading.parentNode.insertBefore(headerBar, heading);
+        headerBar.appendChild(heading);
+        headerBar.appendChild(toggleBtn);
+
+        setCollapsed(window.innerWidth <= 1024);
+    });
 });

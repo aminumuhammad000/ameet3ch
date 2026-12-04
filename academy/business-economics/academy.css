@@ -86,7 +86,7 @@
   padding: 6px 14px;
   border-radius: 9999px;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 18px;
   max-width: 100%;
   word-break: break-word;
@@ -95,7 +95,7 @@
 
 .academy-hero h1 {
   font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin-bottom: 14px;
@@ -215,7 +215,7 @@
 .learning-paths-label {
   font-size: 0.8rem;
   color: #64748b;
-  font-weight: 600;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -271,7 +271,7 @@
 
 .section-heading-wrap h2 {
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: #0F172A;
   margin: 0 0 8px;
@@ -323,7 +323,7 @@
 
 .category-card h3 {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 8px;
   color: #0F172A;
 }
@@ -375,7 +375,7 @@
 
 .lesson-tag {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 4px 10px;
@@ -386,7 +386,7 @@
 
 .lesson-card h3 {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 8px;
   line-height: 1.35;
@@ -459,7 +459,7 @@
 .toc-nav li a:hover,
 .toc-nav li a.active {
   color: var(--academy-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Lesson Main Article */
@@ -514,13 +514,13 @@
 
 .lesson-breadcrumbs span {
   color: #334155;
-  font-weight: 600;
+  font-weight: 500;
   word-break: break-word;
 }
 
 .lesson-header h1 {
   font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   margin: 0 0 16px;
   color: #0F172A;
@@ -576,7 +576,7 @@
 
 .lesson-body h2 {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin: 40px 0 16px;
   padding-top: 12px;
@@ -607,7 +607,7 @@
 
 .lesson-body th {
   background: #F8FAFC;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -671,7 +671,7 @@
 }
 
 .quiz-question {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   color: #0F172A;
   margin-bottom: 14px;
@@ -705,7 +705,7 @@
   background: #D1FAE5 !important;
   border-color: #10B981 !important;
   color: #065F46 !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .quiz-option-btn.incorrect {
@@ -741,7 +741,7 @@
 
 .study-guide-cta-text h3 {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   margin: 0 0 8px;
   color: #FFFFFF;
 }
@@ -760,7 +760,7 @@
   padding: 14px 26px;
   border-radius: 10px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -849,7 +849,7 @@
 .form-group label {
   display: block;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   color: #334155;
   margin-bottom: 6px;
 }
@@ -886,7 +886,7 @@
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 500;
   transition: all 0.2s ease;
 }
 
@@ -918,7 +918,7 @@
   padding: 14px;
   border-radius: 10px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -953,7 +953,7 @@
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   color: #0F172A;
 }
@@ -1041,3 +1041,5 @@
     margin-bottom: 14px;
   }
 }
+
+.academy-wrapper strong, .academy-wrapper b, .lesson-article strong, .lesson-article b { font-weight: 600; }

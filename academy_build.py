@@ -340,7 +340,7 @@ def build_academy_landing():
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/academy/business-economics/academy.css">
+    <link rel="stylesheet" href="/academy/business-economics/academy.css?v=20261204">
     
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -528,7 +528,7 @@ def build_category_pages():
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
     
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/academy/business-economics/academy.css">
+    <link rel="stylesheet" href="/academy/business-economics/academy.css?v=20261204">
     
     <script type="application/ld+json">
     {json.dumps(structured_data, indent=2)}
@@ -781,7 +781,7 @@ def build_lesson_pages():
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
     
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/academy/business-economics/academy.css">
+    <link rel="stylesheet" href="/academy/business-economics/academy.css?v=20261204">
     
     <script type="application/ld+json">
     {json.dumps(structured_data, indent=2)}
