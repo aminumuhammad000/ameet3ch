@@ -215,56 +215,117 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ── 7. Blog Hub Live Search ──
+    // ── 7. Blog Hub Live Search, Category Filter & Load More ──
     const searchInput = document.getElementById('blog-search-input');
     const searchClear = document.getElementById('blog-search-clear');
     const searchStatus = document.getElementById('blog-search-status');
     const noResults = document.getElementById('blog-no-results');
     const resetSearchBtn = document.getElementById('blog-reset-search');
+    const filterPills = Array.from(document.querySelectorAll('#blog-filter-pills .blog-filter-pill'));
+    const loadMoreWrap = document.getElementById('blog-load-more-wrap');
+    const loadMoreBtn = document.getElementById('blog-load-more-btn');
     const blogCards = Array.from(document.querySelectorAll('#blog-grid .blog-card'));
 
-    if (searchInput && blogCards.length > 0) {
-        const filterArticles = () => {
-            const query = searchInput.value.trim().toLowerCase();
-            let visibleCount = 0;
+    if (blogCards.length > 0 && (searchInput || filterPills.length > 0)) {
+        const PAGE_SIZE = 9;
+        let visibleLimit = PAGE_SIZE;
+        let activeFilter = 'all';
 
+        const filterGroups = {
+            engineering: ['software', 'ai', 'web engineering', 'website planning', 'automation', 'productivity'],
+            marketing: ['seo', 'marketing', 'whatsapp', 'sme growth', 'digital solutions'],
+            commerce: ['e-commerce', 'ecommerce', 'retail', 'fintech', 'telecom', 'vtu'],
+            stories: ['partnership', 'events', 'founder story', 'drone', 'edtech', 'community']
+        };
+
+        const cardMatchesGroup = (categoryText, group) => {
+            if (group === 'all') return true;
+            const keywords = filterGroups[group] || [];
+            return keywords.some(kw => categoryText.includes(kw));
+        };
+
+        const renderBlogGrid = () => {
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const isFiltered = Boolean(query) || activeFilter !== 'all';
+
+            const matchingCards = [];
             blogCards.forEach(card => {
                 const title = card.querySelector('.blog-card-title')?.textContent.toLowerCase() || '';
-                const badge = card.querySelector('.blog-card-badge')?.textContent.toLowerCase() || '';
                 const category = (card.dataset.category || '').toLowerCase();
                 const desc = card.querySelector('.blog-card-desc')?.textContent.toLowerCase() || '';
-                const matches = !query || title.includes(query) || badge.includes(query) || category.includes(query) || desc.includes(query);
 
-                card.hidden = !matches;
-                if (matches) visibleCount++;
+                const matchesQuery = !query || title.includes(query) || category.includes(query) || desc.includes(query);
+                const matchesCategory = cardMatchesGroup(category, activeFilter);
+
+                if (matchesQuery && matchesCategory) {
+                    matchingCards.push(card);
+                } else {
+                    card.hidden = true;
+                }
+            });
+
+            const limit = isFiltered ? matchingCards.length : visibleLimit;
+            matchingCards.forEach((card, idx) => {
+                card.hidden = idx >= limit;
             });
 
             if (searchClear) {
                 searchClear.hidden = query.length === 0;
             }
             if (noResults) {
-                noResults.hidden = visibleCount > 0;
+                noResults.hidden = matchingCards.length > 0;
+            }
+            if (loadMoreWrap) {
+                const hasMore = !isFiltered && matchingCards.length > visibleLimit;
+                loadMoreWrap.hidden = !hasMore;
+                if (loadMoreBtn && hasMore) {
+                    const remaining = matchingCards.length - visibleLimit;
+                    loadMoreBtn.innerHTML = `Load More Articles (${remaining} more) <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>`;
+                }
             }
             if (searchStatus) {
-                if (!query) {
+                const shown = Math.min(limit, matchingCards.length);
+                if (!isFiltered && shown < blogCards.length) {
+                    searchStatus.textContent = `Showing ${shown} of ${blogCards.length} articles`;
+                } else if (!isFiltered) {
                     searchStatus.textContent = `Showing all ${blogCards.length} articles`;
-                } else if (visibleCount === 1) {
-                    searchStatus.textContent = `1 article found for "${searchInput.value.trim()}"`;
+                } else if (matchingCards.length === 1) {
+                    searchStatus.textContent = `1 article found`;
                 } else {
-                    searchStatus.textContent = `${visibleCount} articles found for "${searchInput.value.trim()}"`;
+                    searchStatus.textContent = `${matchingCards.length} articles found`;
                 }
             }
         };
 
         const resetSearch = () => {
-            searchInput.value = '';
-            filterArticles();
-            searchInput.focus();
+            if (searchInput) searchInput.value = '';
+            activeFilter = 'all';
+            visibleLimit = blogCards.length;
+            filterPills.forEach(btn => btn.classList.toggle('is-active', btn.dataset.filter === 'all'));
+            renderBlogGrid();
+            if (searchInput) searchInput.focus();
         };
 
-        searchInput.addEventListener('input', filterArticles);
+        if (searchInput) searchInput.addEventListener('input', renderBlogGrid);
         if (searchClear) searchClear.addEventListener('click', resetSearch);
         if (resetSearchBtn) resetSearchBtn.addEventListener('click', resetSearch);
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                activeFilter = pill.dataset.filter || 'all';
+                filterPills.forEach(btn => btn.classList.toggle('is-active', btn === pill));
+                renderBlogGrid();
+            });
+        });
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', () => {
+                visibleLimit += PAGE_SIZE;
+                renderBlogGrid();
+            });
+        }
+
+        renderBlogGrid();
     }
 
     // ── 8. Collapsible Article Outline (Shrink to Icon & Expand) ──

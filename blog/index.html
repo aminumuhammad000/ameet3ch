@@ -170,6 +170,13 @@
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
+            <div class="blog-filter-pills" id="blog-filter-pills" role="group" aria-label="Filter articles by category">
+                <button type="button" class="blog-filter-pill is-active" data-filter="all">All</button>
+                <button type="button" class="blog-filter-pill" data-filter="engineering">Engineering &amp; AI</button>
+                <button type="button" class="blog-filter-pill" data-filter="marketing">Marketing &amp; SEO</button>
+                <button type="button" class="blog-filter-pill" data-filter="commerce">E-commerce &amp; Fintech</button>
+                <button type="button" class="blog-filter-pill" data-filter="stories">Stories &amp; Events</button>
+            </div>
             <div id="blog-search-status" class="blog-search-status" aria-live="polite">Showing all 13 articles</div>
         </div>
     </section>
@@ -457,6 +464,12 @@
         </div>
 
     </main>
+
+    <div class="blog-load-more-wrap" id="blog-load-more-wrap" hidden>
+        <button type="button" id="blog-load-more-btn" class="blog-load-more-btn">
+            Load More Articles <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+    </div>
 
     <!-- Site Footer -->
     <footer class="site-footer">

@@ -434,39 +434,41 @@ header.article-hero nav.article-breadcrumbs .current,
 /* Comparison Table */
 .comparison-table-wrapper {
   overflow-x: auto;
-  margin: 32px 0;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  border: 1px solid #e5e7eb;
+  -webkit-overflow-scrolling: touch;
+  margin: 24px 0;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .comparison-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 1.02rem;
-  line-height: 1.62;
-  min-width: 600px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  min-width: 520px;
 }
 
 .comparison-table th {
-  background: #0f172a;
-  color: #ffffff;
+  background: #f8fafc;
+  color: #0f172a;
   font-weight: 600;
-  padding: 16px 20px;
-  border-bottom: 2px solid #1e293b;
-  font-size: 0.98rem;
-  letter-spacing: 0.02em;
+  padding: 13px 16px;
+  border-bottom: 1.5px solid #cbd5e1;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
 }
 
 .comparison-table td {
-  padding: 16px 20px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
   vertical-align: top;
   color: #334155;
-  font-size: 1.02rem;
-  line-height: 1.62;
+  font-size: 0.92rem;
+  line-height: 1.58;
 }
 
 .comparison-table tr:hover td {
@@ -1242,6 +1244,73 @@ header.article-hero nav.article-breadcrumbs .current,
   font-weight: 500;
 }
 
+/* Blog Category Filter Pills & Load More */
+.blog-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.blog-filter-pill {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.blog-filter-pill:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.blog-filter-pill.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.blog-load-more-wrap {
+  max-width: 1200px;
+  margin: -36px auto 64px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.blog-load-more-wrap[hidden] {
+  display: none;
+}
+
+.blog-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.blog-load-more-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
 .blog-grid {
   max-width: 1200px;
   margin: 0 auto 72px;
@@ -1998,47 +2067,79 @@ nav a.nav:hover {
   box-sizing: border-box;
 }
 
+/* Ensure body is always left column (1fr) and sidebar is right column (260px) on desktop even if sidebar appears first in HTML */
+@media (min-width: 1025px) {
+  .article-container > .article-body,
+  .article-container > .article-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .article-container > .article-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 96px;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+  }
+
+  .article-layout > .article-sidebar {
+    position: sticky;
+    top: 96px;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+  }
+}
+
 .article-body {
   min-width: 0;
   width: 100%;
+  font-family: var(--secondary-text, 'Inter', 'Poppins', sans-serif);
+  color: #334155;
+  font-size: 1.03rem;
+  line-height: 1.72;
+  text-align: left;
+  overflow-wrap: break-word;
 }
 
 .content-section,
 .article-section {
-  margin-bottom: 56px;
-  scroll-margin-top: 105px;
+  margin-bottom: 42px;
+  scroll-margin-top: 100px;
 }
 
 .content-section h2,
 .article-section h2 {
-  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
   color: #0f172a;
   font-weight: 600;
-  margin: 54px 0 22px;
+  margin: 40px 0 16px;
   line-height: 1.32;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   position: relative;
-  padding-bottom: 14px;
-  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .content-section h3,
 .article-section h3 {
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-size: clamp(1.14rem, 1.7vw, 1.32rem);
   color: #1e293b;
   font-weight: 600;
-  margin: 40px 0 18px;
+  margin: 28px 0 12px;
   line-height: 1.38;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .content-section p,
 .article-section p {
   color: #334155;
-  font-size: 1.15rem;
-  line-height: 1.88;
-  margin-bottom: 26px;
-  letter-spacing: -0.01em;
+  font-size: 1.03rem;
+  line-height: 1.72;
+  margin-bottom: 18px;
+  max-width: 72ch;
+  letter-spacing: -0.005em;
 }
 
 .content-section ul,
@@ -2046,17 +2147,18 @@ nav a.nav:hover {
 .article-section ul,
 .article-section ol {
   color: #334155;
-  font-size: 1.12rem;
-  line-height: 1.82;
-  margin: 18px 0 28px 24px;
-  padding-left: 10px;
+  font-size: 1.01rem;
+  line-height: 1.68;
+  margin: 14px 0 20px 20px;
+  padding-left: 8px;
+  max-width: 70ch;
 }
 
 .content-section li,
 .article-section li {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: #334155;
-  line-height: 1.8;
+  line-height: 1.68;
 }
 
 .section-header-box {
