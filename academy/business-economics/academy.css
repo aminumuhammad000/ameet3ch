@@ -1043,3 +1043,62 @@
 }
 
 .academy-wrapper strong, .academy-wrapper b, .lesson-article strong, .lesson-article b { font-weight: 600; }
+
+/* Study Guide WhatsApp Template Modal */
+.wa-template-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wa-template-pill {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wa-template-pill:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.wa-template-pill.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.wa-template-preview {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #334155;
+  margin-bottom: 16px;
+}
+
+.wa-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: #16a34a !important;
+  color: #ffffff !important;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.wa-direct-btn:hover {
+  background: #15803d !important;
+}

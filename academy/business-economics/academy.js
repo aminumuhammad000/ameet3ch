@@ -84,29 +84,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ── 3. Study Guide Download Modal ──
+    // ── 3. Study Guide WhatsApp Template Modal ──
     const modalOverlay = document.getElementById('study-guide-modal-overlay');
     const modalCloseBtn = document.getElementById('modal-close-btn');
-    const guideForm = document.getElementById('study-guide-form');
     const guideTitleElem = document.getElementById('modal-guide-title');
-    const guideSlugInput = document.getElementById('guide-slug-input');
-    const deliveryWhatsappRadio = document.getElementById('delivery-whatsapp');
-    const deliveryEmailRadio = document.getElementById('delivery-email');
-    const whatsappGroup = document.getElementById('whatsapp-input-group');
-    const emailGroup = document.getElementById('email-input-group');
-    const formFeedback = document.getElementById('form-feedback-msg');
+    const waPreview = document.getElementById('guide-wa-preview');
+    const waLink = document.getElementById('guide-whatsapp-link');
+    const templatePills = Array.from(document.querySelectorAll('#wa-template-pills .wa-template-pill'));
+
+    let currentGuideTitle = 'Comprehensive Study Guide';
+    let currentTemplateKey = 'pdf';
+
+    const buildWhatsAppMessage = (title, key) => {
+        if (key === 'question') {
+            return `Hello Amee Technology, please send me the PDF study guide for "${title}". I also have a quick question about this topic.`;
+        }
+        if (key === 'full') {
+            return `Hello Amee Technology, I would like to request the complete Ameetech Business & Economics Academy PDF study guides (starting with "${title}").`;
+        }
+        return `Hello Amee Technology, please send me the PDF study guide for: "${title}".`;
+    };
+
+    const updateWhatsAppTemplate = () => {
+        const message = buildWhatsAppMessage(currentGuideTitle, currentTemplateKey);
+        if (waPreview) waPreview.textContent = message;
+        if (waLink) {
+            waLink.href = `https://wa.me/2348100015498?text=${encodeURIComponent(message)}`;
+        }
+    };
 
     // Open Modal
     document.querySelectorAll('[data-action="open-guide-modal"]').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
-            const guideTitle = this.getAttribute('data-guide-title') || 'Comprehensive Study Guide';
-            const guideSlug = this.getAttribute('data-guide-slug') || 'general-guide';
+            currentGuideTitle = this.getAttribute('data-guide-title') || 'Comprehensive Study Guide';
+            currentTemplateKey = 'pdf';
 
-            if (guideTitleElem) guideTitleElem.textContent = guideTitle;
-            if (guideSlugInput) guideSlugInput.value = guideSlug;
+            templatePills.forEach(p => p.classList.toggle('is-active', p.dataset.template === 'pdf'));
+            if (guideTitleElem) guideTitleElem.textContent = currentGuideTitle;
+            updateWhatsAppTemplate();
             if (modalOverlay) modalOverlay.classList.add('active');
-            if (formFeedback) formFeedback.style.display = 'none';
+        });
+    });
+
+    // Switch Template
+    templatePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            currentTemplateKey = pill.dataset.template || 'pdf';
+            templatePills.forEach(p => p.classList.toggle('is-active', p === pill));
+            updateWhatsAppTemplate();
         });
     });
 
@@ -115,121 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modalCloseBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
         modalOverlay.addEventListener('click', (e) => {
             if (e.target === modalOverlay) modalOverlay.classList.remove('active');
-        });
-    }
-
-    // Toggle Delivery Channel
-    if (deliveryWhatsappRadio && deliveryEmailRadio) {
-        const toggleInputs = () => {
-            if (deliveryWhatsappRadio.checked) {
-                whatsappGroup.style.display = 'block';
-                emailGroup.style.display = 'none';
-                document.getElementById('guide-whatsapp').required = true;
-                document.getElementById('guide-email').required = false;
-            } else {
-                whatsappGroup.style.display = 'none';
-                emailGroup.style.display = 'block';
-                document.getElementById('guide-whatsapp').required = false;
-                document.getElementById('guide-email').required = true;
-            }
-        };
-        deliveryWhatsappRadio.addEventListener('change', toggleInputs);
-        deliveryEmailRadio.addEventListener('change', toggleInputs);
-    }
-
-    // Handle Form Submission
-    if (guideForm) {
-        guideForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const submitBtn = guideForm.querySelector('.modal-submit-btn');
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing Request...';
-
-            const name = document.getElementById('guide-name')?.value.trim() || '';
-            const deliveryMethod = document.querySelector('input[name="delivery_method"]:checked')?.value || 'email';
-            let whatsapp = document.getElementById('guide-whatsapp')?.value.trim() || '';
-            const email = document.getElementById('guide-email')?.value.trim() || '';
-            const promotionalConsent = document.getElementById('guide-consent')?.checked || false;
-            const guideSlug = guideSlugInput?.value || 'general';
-
-            // Normalize Nigerian phone numbers
-            if (deliveryMethod === 'whatsapp') {
-                whatsapp = normalizePhoneNumber(whatsapp);
-                if (!whatsapp) {
-                    showFeedback('Please enter a valid phone number (e.g., 08012345678 or +2348012345678).', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnText;
-                    return;
-                }
-            } else {
-                if (!validateEmail(email)) {
-                    showFeedback('Please enter a valid email address.', 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnText;
-                    return;
-                }
-            }
-
-            const payload = {
-                name,
-                delivery_method: deliveryMethod,
-                whatsapp,
-                email,
-                guide_slug: guideSlug,
-                promotional_consent: promotionalConsent,
-                page_url: window.location.href,
-                timestamp: new Date().toISOString()
-            };
-
-            const directDownloadUrl = `/academy/business-economics/downloads/${guideSlug}-study-guide.pdf`;
-
-            try {
-                // Try sending to the backend endpoint
-                const res = await fetch('/api/request-guide', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (res.ok) {
-                    const data = await res.json();
-                    showFeedback(`
-                        <div style="background:#D1FAE5;color:#065F46;padding:12px;border-radius:8px;margin-top:12px;">
-                            <i class="fa-solid fa-circle-check"></i> <strong>Request Received!</strong>
-                            <p style="margin:4px 0 8px;">Your study guide has been queued for delivery via ${deliveryMethod === 'whatsapp' ? 'WhatsApp' : 'Email'}.</p>
-                            <a href="${directDownloadUrl}" download class="study-guide-btn" style="padding:8px 16px;font-size:0.85rem;display:inline-flex;">
-                                <i class="fa-solid fa-download"></i> Download PDF Directly Now
-                            </a>
-                        </div>
-                    `, 'success');
-                } else {
-                    // Fallback graceful degradation for static deployments
-                    showFeedback(`
-                        <div style="background:#ECFDF5;color:#065F46;padding:12px;border-radius:8px;margin-top:12px;">
-                            <i class="fa-solid fa-circle-check"></i> <strong>Thank you, ${name || 'Learner'}!</strong>
-                            <p style="margin:4px 0 8px;">Your request has been recorded. You can also download your study guide directly below:</p>
-                            <a href="${directDownloadUrl}" download class="study-guide-btn" style="padding:8px 16px;font-size:0.85rem;display:inline-flex;">
-                                <i class="fa-solid fa-download"></i> Download PDF Now
-                            </a>
-                        </div>
-                    `, 'success');
-                }
-            } catch (err) {
-                // Network/static fallback
-                showFeedback(`
-                    <div style="background:#ECFDF5;color:#065F46;padding:12px;border-radius:8px;margin-top:12px;">
-                        <i class="fa-solid fa-circle-check"></i> <strong>Request Confirmed!</strong>
-                        <p style="margin:4px 0 8px;">You can download the study guide directly right now:</p>
-                        <a href="${directDownloadUrl}" download class="study-guide-btn" style="padding:8px 16px;font-size:0.85rem;display:inline-flex;">
-                            <i class="fa-solid fa-download"></i> Download PDF Now
-                        </a>
-                    </div>
-                `, 'success');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnText;
-            }
         });
     }
 
