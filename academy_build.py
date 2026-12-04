@@ -25,12 +25,11 @@ def get_shared_header(current_path=""):
     <header>
         <div class="mobile">
             <ul>
+                <li><a href="/#about" class="nav" title="About Amee Technology Ltd">About</a></li>
                 <li><a href="/#services" class="nav" title="Our Services">Services</a></li>
                 <li><a href="/#portfolio" class="nav" title="Our Portfolio">Portfolio</a></li>
-                <li><a href="https://toolkits.ameetechnology.com.ng" class="nav" title="Free Business Toolkits" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-toolbox"></i> Toolkits</a></li>
-                <li><a href="/blog/" class="nav" title="Articles & Guides">Blog</a></li>
                 <li><a href="/academy/business-economics/" class="nav" title="Business & Economics Academy" style="color:var(--primary-color);font-weight:700;"><i class="fa-solid fa-graduation-cap"></i> Academy</a></li>
-                <li><a href="/#about" class="nav" title="About Amee Technology Ltd">About</a></li>
+                <li><a href="/blog/" class="nav" title="Articles & Guides">Blog</a></li>
             </ul>
         </div>
 
@@ -42,14 +41,13 @@ def get_shared_header(current_path=""):
                 </a>
             </div>
             <ul>
+                <li><a href="/#about" title="About Amee Technology Ltd">About</a></li>
                 <li><a href="/#services" title="Our Services">Services</a></li>
                 <li><a href="/#portfolio" title="Our Portfolio">Portfolio</a></li>
-                <li><a href="https://toolkits.ameetechnology.com.ng" title="Free Business Toolkits" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-toolbox" style="margin-right: 4px; color: var(--primary);"></i> Toolkits</a></li>
-                <li><a href="/blog/" title="Articles & Insights">Blog</a></li>
-                <li><a href="/academy/business-economics/" title="Business & Economics Academy" style="color:var(--primary-color);font-weight:700;"><i class="fa-solid fa-graduation-cap"></i> Academy</a></li>
-                <li><a href="/#about" title="About Amee Technology Ltd">About</a></li>
+                <li><a href="/academy/business-economics/" title="Business & Economics Academy" style="color:var(--primary-color);font-weight:700;"><i class="fa-solid fa-graduation-cap" style="margin-right: 4px;"></i> Academy</a></li>
+                <li><a href="/blog/" title="Articles & Guides">Blog</a></li>
                 <li class="nav-cta">
-                    <a href="https://wa.me/2348100015498?text=Hello%20Amee%20Technology%2C%20I%20am%20exploring%20the%20Business%20%26%20Economics%20Academy." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+                    <a href="https://wa.me/2348100015498?text=Hi%20Amee%20Technology%21" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
                     </a>
                 </li>
@@ -348,6 +346,7 @@ def build_academy_landing():
     <script type="application/ld+json">
     {json.dumps(structured_data, indent=2)}
     </script>
+    <meta name="google-adsense-account" content="ca-pub-3348877456530948">
 </head>
 <body class="academy-wrapper">
     {get_shared_header()}
@@ -355,62 +354,29 @@ def build_academy_landing():
     <!-- Academy Hero -->
     <section class="academy-hero">
         <div class="academy-hero-inner">
-            <div class="academy-hero-grid">
-                <div class="academy-hero-content">
-                    <div class="academy-pill">
-                        <i class="fa-solid fa-graduation-cap"></i> Free Open-Access Business &amp; Economics Education
-                    </div>
-                    <h1>Master Commercial Strategy, <span>Finance, &amp; Economics</span></h1>
-                    <p>
-                        From opportunity costs and break-even math to SaaS metrics, unit economics, and competitive economic moats. Study practical lessons designed for high-impact decision makers across Africa.
-                    </p>
+            <div class="academy-hero-content">
+                <div class="academy-pill">
+                    <i class="fa-solid fa-graduation-cap"></i> Free Open-Access Business &amp; Economics Education
+                </div>
+                <h1>Master Commercial Strategy, <span>Finance, &amp; Economics</span></h1>
+                <p>
+                    Practical lessons on opportunity cost, break-even math, unit economics, and competitive strategy for decision makers across Africa.
+                </p>
 
-                    <!-- Search Field -->
-                    <div class="academy-search-box">
-                        <i class="fa-solid fa-magnifying-glass academy-search-icon"></i>
-                        <input type="text" id="academy-search-input" class="academy-search-input" placeholder="Search lessons, formulas, or concepts (e.g. Break-even, LTV)..." aria-label="Search lessons">
-                        <div id="search-results"></div>
-                    </div>
-
-                    <!-- Learning Paths Filter -->
-                    <div class="learning-paths-row">
-                        <span class="learning-paths-label"><i class="fa-solid fa-route"></i> Learning Paths:</span>
-                        <div class="learning-paths-pills">
-                            <a href="#categories" class="path-badge"><i class="fa-solid fa-seedling"></i> Beginner Fundamentals</a>
-                            <a href="#categories" class="path-badge"><i class="fa-solid fa-scale-balanced"></i> Intermediate Financials</a>
-                            <a href="#categories" class="path-badge"><i class="fa-solid fa-chess-knight"></i> Advanced Strategy &amp; SaaS</a>
-                        </div>
-                    </div>
+                <!-- Search Field -->
+                <div class="academy-search-box">
+                    <i class="fa-solid fa-magnifying-glass academy-search-icon"></i>
+                    <input type="text" id="academy-search-input" class="academy-search-input" placeholder="Search lessons, formulas, or concepts (e.g. Break-even, LTV)..." aria-label="Search lessons">
+                    <div id="search-results"></div>
                 </div>
 
-                <!-- Hero Highlights Card -->
-                <div class="academy-hero-card">
-                    <div class="hero-card-header">
-                        <div class="hero-card-badge"><i class="fa-solid fa-bolt"></i> Curriculum Highlights</div>
-                        <span class="hero-card-status"><i class="fa-solid fa-unlock"></i> Free Access</span>
-                    </div>
-                    <div class="hero-stats-grid">
-                        <div class="hero-stat-item">
-                            <span class="stat-number">8</span>
-                            <span class="stat-label">Core Tracks</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label">Specialist Lessons</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-number">PDF</span>
-                            <span class="stat-label">Offline Guides</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Practical Math</span>
-                        </div>
-                    </div>
-                    <div class="hero-card-features">
-                        <div class="hero-feature-item"><i class="fa-solid fa-circle-check"></i> <span>Formulas &amp; step-by-step worked calculations</span></div>
-                        <div class="hero-feature-item"><i class="fa-solid fa-circle-check"></i> <span>African market case studies &amp; real business data</span></div>
-                        <div class="hero-feature-item"><i class="fa-solid fa-circle-check"></i> <span>Interactive knowledge checks with instant answers</span></div>
+                <!-- Learning Paths Filter -->
+                <div class="learning-paths-row">
+                    <span class="learning-paths-label"><i class="fa-solid fa-route"></i> Learning Paths:</span>
+                    <div class="learning-paths-pills">
+                        <a href="#categories" class="path-badge"><i class="fa-solid fa-seedling"></i> Beginner Fundamentals</a>
+                        <a href="#categories" class="path-badge"><i class="fa-solid fa-scale-balanced"></i> Intermediate Financials</a>
+                        <a href="#categories" class="path-badge"><i class="fa-solid fa-chess-knight"></i> Advanced Strategy &amp; SaaS</a>
                     </div>
                 </div>
             </div>
@@ -570,22 +536,25 @@ def build_category_pages():
     <script type="application/ld+json">
     {json.dumps(structured_data, indent=2)}
     </script>
+    <meta name="google-adsense-account" content="ca-pub-3348877456530948">
 </head>
 <body class="academy-wrapper">
     {get_shared_header()}
 
-    <section class="academy-hero" style="background:linear-gradient(135deg, #0D0520 0%, {cat['color']}33 100%);">
+    <section class="academy-hero academy-hero--track">
         <div class="academy-hero-inner">
-            <nav class="lesson-breadcrumbs" style="color:#C4B5FD;margin-bottom:12px;">
-                <a href="/" style="color:#CBD5E1;">Home</a> <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i>
-                <a href="/academy/business-economics/" style="color:#CBD5E1;">Academy</a> <i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i>
-                <span>{html.escape(cat['name'])}</span>
-            </nav>
-            <div class="academy-pill" style="border-color:{cat['color']};color:#FFFFFF;">
-                <i class="fa-solid {cat['icon']}"></i> Course Track &bull; {cat['level']}
+            <div class="academy-hero-content">
+                <nav class="academy-hero-breadcrumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i>
+                    <a href="/academy/business-economics/">Academy</a> <i class="fa-solid fa-chevron-right"></i>
+                    <span>{html.escape(cat['name'])}</span>
+                </nav>
+                <div class="academy-pill">
+                    <i class="fa-solid {cat['icon']}"></i> Course Track &bull; {cat['level']}
+                </div>
+                <h1>{html.escape(cat['name'])}</h1>
+                <p>{html.escape(cat['summary'])}</p>
             </div>
-            <h1>{html.escape(cat['name'])}</h1>
-            <p>{html.escape(cat['summary'])}</p>
         </div>
     </section>
 
@@ -820,6 +789,7 @@ def build_lesson_pages():
     <script type="application/ld+json">
     {json.dumps(structured_data, indent=2)}
     </script>
+    <meta name="google-adsense-account" content="ca-pub-3348877456530948">
 </head>
 <body class="academy-wrapper">
     {get_shared_header()}

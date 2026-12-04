@@ -1431,10 +1431,29 @@ header.article-hero nav.article-breadcrumbs .current,
 }
 
 @media (max-width: 768px) {
-  .article-hero,
-  .blog-hub-hero {
+  .article-hero {
     margin: 115px auto 30px !important;
     padding: 0 16px 30px !important;
+  }
+
+  .blog-hub-hero {
+    margin: 98px auto 20px !important;
+    padding: 0 16px 8px !important;
+  }
+
+  .blog-hub-hero h1 {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+
+  .blog-hub-hero p {
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+
+  .blog-grid {
+    padding: 0 16px;
+    gap: 16px;
+    margin-bottom: 56px;
   }
 
   body > .article-breadcrumbs,
@@ -1521,10 +1540,38 @@ header.article-hero nav.article-breadcrumbs .current,
 }
 
 @media (max-width: 480px) {
-  .article-hero,
-  .blog-hub-hero {
+  .article-hero {
     margin: 105px auto 25px !important;
     padding: 0 14px 25px !important;
+  }
+
+  .blog-hub-hero {
+    margin: 90px auto 16px !important;
+    padding: 0 14px 6px !important;
+  }
+
+  .blog-search-input {
+    padding: 11px 40px 11px 38px;
+    font-size: 0.88rem;
+  }
+
+  .blog-search-icon {
+    left: 13px;
+    font-size: 0.88rem;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    padding: 0 14px;
+    gap: 16px;
+  }
+
+  .blog-card {
+    min-width: 0;
+  }
+
+  .blog-card-thumb {
+    height: 165px;
   }
 
   .article-breadcrumbs,
@@ -3019,6 +3066,173 @@ nav a.nav:hover {
   display: none;
   margin: 0;
   padding: 0;
+}
+
+/* Minimalist Direct Contact (WhatsApp + Phone Only) */
+.article-direct-contact {
+  margin-top: 18px;
+}
+
+.direct-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.conversion-form-card .direct-contact-actions {
+  justify-content: flex-start;
+}
+
+.direct-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.direct-contact-btn--whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+}
+
+.direct-contact-btn--whatsapp:hover {
+  background: #15803d;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.direct-contact-btn--phone {
+  background: #6C2BD9;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(108, 43, 217, 0.22);
+}
+
+.direct-contact-btn--phone:hover {
+  background: #5521b5;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Universal Mobile-Fit Safeguards for All Article Pages */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.article-container,
+.article-layout,
+.article-main,
+.article-content,
+.article-body,
+.conversion-section,
+.conversion-grid,
+.conversion-form-card,
+.consultation-card,
+.article-lead-capture,
+.in-article-cta-banner,
+.author-bio-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.article-content img,
+.article-body img,
+.article-figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+.article-content p,
+.article-content li,
+.article-content a,
+.article-body p,
+.article-body li,
+.article-body a {
+  overflow-wrap: anywhere;
+}
+
+.article-content pre,
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.comparison-table-wrapper,
+.table-container,
+.table-responsive,
+.table-responsive-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .conversion-grid,
+  .roadmap-grid,
+  .framework-grid,
+  .related-grid,
+  .related-articles-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .comparison-table th,
+  .comparison-table td,
+  .data-table th,
+  .data-table td,
+  .article-data-table th,
+  .article-data-table td,
+  .article-table th,
+  .article-table td {
+    padding: 11px 12px;
+    font-size: 0.88rem;
+  }
+
+  .data-table th,
+  .article-data-table th,
+  .article-table th {
+    white-space: normal;
+  }
+
+  .conversion-section,
+  .consultation-section,
+  .article-lead-capture,
+  .in-article-cta-banner {
+    padding: 24px 16px !important;
+    margin: 32px 0;
+  }
+
+  .conversion-form-card,
+  .consultation-card,
+  .conversion-contact-channels {
+    padding: 20px 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .direct-contact-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .direct-contact-btn {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
 }
 
 

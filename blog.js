@@ -231,8 +231,9 @@ document.addEventListener('DOMContentLoaded', () => {
             blogCards.forEach(card => {
                 const title = card.querySelector('.blog-card-title')?.textContent.toLowerCase() || '';
                 const badge = card.querySelector('.blog-card-badge')?.textContent.toLowerCase() || '';
+                const category = (card.dataset.category || '').toLowerCase();
                 const desc = card.querySelector('.blog-card-desc')?.textContent.toLowerCase() || '';
-                const matches = !query || title.includes(query) || badge.includes(query) || desc.includes(query);
+                const matches = !query || title.includes(query) || badge.includes(query) || category.includes(query) || desc.includes(query);
 
                 card.hidden = !matches;
                 if (matches) visibleCount++;
