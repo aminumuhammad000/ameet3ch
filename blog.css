@@ -2207,6 +2207,15 @@ nav a.nav:hover {
   padding: 24px;
   margin-bottom: 28px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.article-sidebar .toc-card,
+.article-sidebar .toc-desktop-widget,
+.article-sidebar .toc-widget {
+  padding: 16px 14px;
+  margin-bottom: 0;
+  width: 100%;
 }
 
 .toc-title {
@@ -3629,11 +3638,11 @@ body {
 .toc-card.is-collapsed,
 .toc-widget.is-collapsed,
 .toc-desktop-widget.is-collapsed {
-  width: fit-content;
+  width: fit-content !important;
   min-width: 0;
   padding: 8px 12px !important;
   border-radius: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .toc-card.is-collapsed .toc-card-header-bar,
@@ -3653,6 +3662,10 @@ body {
 .toc-card.is-collapsed .toc-list,
 .toc-card.is-collapsed .toc-sidebar-list,
 .toc-widget.is-collapsed ul,
-.toc-desktop-widget.is-collapsed ul {
+.toc-widget.is-collapsed .toc-list,
+.toc-widget.is-collapsed .toc-sidebar-list,
+.toc-desktop-widget.is-collapsed ul,
+.toc-desktop-widget.is-collapsed .toc-list,
+.toc-desktop-widget.is-collapsed .toc-sidebar-list {
   display: none !important;
 }
