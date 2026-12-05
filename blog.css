@@ -3415,9 +3415,10 @@ body {
 /* Thin, Minimalist, Monochrome Article CTA Strip */
 .cta-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px 20px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -3429,8 +3430,8 @@ body {
 }
 
 .cta-strip-text {
-  min-width: 0;
-  flex: 1 1 auto;
+  min-width: 260px;
+  flex: 1 1 320px;
 }
 
 .cta-strip-text h3 {
