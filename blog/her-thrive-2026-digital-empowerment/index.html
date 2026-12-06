@@ -3,7 +3,7 @@
 
 <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7T17W9SPKB"></script>
+    
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -845,9 +845,9 @@
                     <li><a href="/#services">Design & Branding</a></li>
                     <li><a href="/#services">Media Production</a></li>
                     <li><a href="/#services">Growth & Marketing</a></li>
-                    <li><a href="/pages/best-business-website-developer-kano">Business Websites Kano</a></li>
-                    <li><a href="/pages/best-software-developer-kano">Software Developer Kano</a></li>
-                    <li><a href="/pages/best-ai-automation-developer-kano">AI Automation Kano</a></li>
+                    <li><a href="/website-design-kano/">Business Websites Kano</a></li>
+                    <li><a href="/services/custom-software">Software Developer Kano</a></li>
+                    <li><a href="/services/ai-automation">AI Automation Kano</a></li>
                 </ul>
             </div>
 
@@ -929,8 +929,18 @@
         ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
           window.addEventListener(ev, loadBotpress, { once: true, passive: true });
         });
-        window.addEventListener('load', function () { setTimeout(loadBotpress, 4500); });
+        window.addEventListener('load', function () { setTimeout(loadBotpress, 8000); });
       })();
+    </script>
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7T17W9SPKB';
+          s.async = true;
+          document.head.appendChild(s);
+        }, 1800);
+      });
     </script>
 </body>
 

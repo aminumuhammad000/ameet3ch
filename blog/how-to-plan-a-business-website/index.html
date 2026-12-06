@@ -3,7 +3,7 @@
 
 <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7T17W9SPKB"></script>
+    
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -672,7 +672,7 @@
                     <li><a href="/blog/complete-marketing-framework-small-businesses/" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem;"></i> Marketing Framework Guide</a></li>
                     <li><a href="/blog/digital-growth-solutions-for-smes/" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem;"></i> SME Digital Solutions Guide</a></li>
                     <li><a href="/blog/seo-fundamentals-for-nigerian-businesses/" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem;"></i> SEO Fundamentals for SMEs</a></li>
-                    <li><a href="/pages/best-business-website-developer-kano" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem;"></i> Business Websites in Kano</a></li>
+                    <li><a href="/website-design-kano/" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-chevron-right" style="font-size:0.75rem;"></i> Business Websites in Kano</a></li>
                     <li><a href="/ameebot" style="color:#6C2BD9; text-decoration:none;"><i class="fa-solid fa-robot" style="font-size:0.75rem;"></i> AmeeBot AI Assessment</a></li>
                 </ul>
             </div>
@@ -710,7 +710,7 @@
                     <li><a href="/#services">Design & Branding</a></li>
                     <li><a href="/#services">Media Production</a></li>
                     <li><a href="/#services">Growth & Marketing</a></li>
-                    <li><a href="/pages/best-business-website-developer-kano">Business Websites Kano</a></li>
+                    <li><a href="/website-design-kano/">Business Websites Kano</a></li>
                 </ul>
             </div>
 
@@ -775,8 +775,18 @@
         ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
           window.addEventListener(ev, loadBotpress, { once: true, passive: true });
         });
-        window.addEventListener('load', function () { setTimeout(loadBotpress, 4500); });
+        window.addEventListener('load', function () { setTimeout(loadBotpress, 8000); });
       })();
+    </script>
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7T17W9SPKB';
+          s.async = true;
+          document.head.appendChild(s);
+        }, 1800);
+      });
     </script>
 </body>
 

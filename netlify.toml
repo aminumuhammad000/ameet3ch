@@ -34,3 +34,226 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "public, max-age=3600"
+
+
+# Consolidate 20 near-duplicate /pages/best-*-kano pages to primary service pages
+[[redirects]]
+  from = "/pages/best-ai-automation-developer-kano"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-ai-automation-developer-kano.html"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-ai-engineer-kano"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-ai-engineer-kano.html"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-chatbot-developer-kano"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-chatbot-developer-kano.html"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-machine-learning-engineer-kano"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-machine-learning-engineer-kano.html"
+  to = "/services/ai-automation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-business-website-developer-kano"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-business-website-developer-kano.html"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-website-designer-kano"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-website-designer-kano.html"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-ui-ux-developer-kano"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-ui-ux-developer-kano.html"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-web-developer-kano"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-web-developer-kano.html"
+  to = "/website-design-kano/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-mobile-app-developer-kano"
+  to = "/mobile-app-development-kano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-mobile-app-developer-kano.html"
+  to = "/mobile-app-development-kano/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-custom-software-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-custom-software-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-ecommerce-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-ecommerce-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-full-stack-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-full-stack-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-nextjs-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-nextjs-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-nodejs-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-nodejs-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-react-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-react-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-typescript-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-typescript-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-api-developer-kano"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-api-developer-kano.html"
+  to = "/custom-web-application-development/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-software-developer-kano"
+  to = "/services/custom-software"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-software-developer-kano.html"
+  to = "/services/custom-software"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-startup-developer-kano"
+  to = "/services/custom-software"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-startup-developer-kano.html"
+  to = "/services/custom-software"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pages/best-freelance-developer-kano"
+  to = "/services/custom-software"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/best-freelance-developer-kano.html"
+  to = "/services/custom-software"
+  status = 301
+  force = true
