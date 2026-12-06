@@ -104,8 +104,8 @@ def get_shared_footer():
                     <li><a href="/#stories">Customer Stories</a></li>
                     <li><a href="/blog/">Blog & Insights</a></li>
                     <li><a href="https://toolkits.ameetechnology.com.ng" target="_blank" rel="noopener noreferrer">Free Business Toolkits</a></li>
-                    <li><a href="/ameebot.html">AmeeBot AI</a></li>
-                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/ameebot">AmeeBot AI</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
                 </ul>
             </div>
 
@@ -127,7 +127,7 @@ def get_shared_footer():
 
         <!-- Bottom bar -->
         <div class="footer-bottom">
-            <p>&copy; 2026 Amee Technology Ltd. All rights reserved. &bull; <a href="/privacy-policy.html">Privacy Policy</a></p>
+            <p>&copy; 2026 Amee Technology Ltd. All rights reserved. &bull; <a href="/privacy-policy">Privacy Policy</a></p>
             <p class="footer-made">Crafted with <i class="fa-solid fa-heart" style="color:#a855f7"></i> in Nigeria</p>
         </div>
     </footer>

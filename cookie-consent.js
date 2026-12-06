@@ -375,7 +375,7 @@
           <span>We Respect Your Privacy</span>
         </div>
         <div>
-          We use cookies and local browser storage to keep our services secure, remember your preferences, and analyze traffic to improve our offerings in compliance with the <strong>Nigeria Data Protection Act (NDPA 2023)</strong> and GDPR. Review our <a href="/cookie-policy.html">Cookie Policy</a> or <a href="/privacy-policy.html">Privacy Policy</a>.
+          We use cookies and local browser storage to keep our services secure, remember your preferences, and analyze traffic to improve our offerings in compliance with the <strong>Nigeria Data Protection Act (NDPA 2023)</strong> and GDPR. Review our <a href="/cookie-policy">Cookie Policy</a> or <a href="/privacy-policy">Privacy Policy</a>.
         </div>
       </div>
       <div class="amee-cb-actions">
