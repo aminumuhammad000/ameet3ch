@@ -41,10 +41,10 @@
     <!-- Fonts & Icons -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer" / media="print" onload="this.media='all'">
 
     <!-- Core Stylesheets -->
     <link rel="stylesheet" href="/style.css">
@@ -634,9 +634,30 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="/blog.js?v=20261204"></script>
-    <script src="https://cdn.botpress.cloud/webchat/v3.0/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2025/06/30/15/20250630152658-P6EIT7RC.js"></script>
+    <script src="/blog.js?v=20261204" defer></script>
+    <script>
+      (function () {
+        var bpLoaded = false;
+        function loadBotpress() {
+          if (bpLoaded) return;
+          bpLoaded = true;
+          var s1 = document.createElement('script');
+          s1.src = 'https://cdn.botpress.cloud/webchat/v3.0/inject.js';
+          s1.async = true;
+          s1.onload = function () {
+            var s2 = document.createElement('script');
+            s2.src = 'https://files.bpcontent.cloud/2025/06/30/15/20250630152658-P6EIT7RC.js';
+            s2.async = true;
+            document.body.appendChild(s2);
+          };
+          document.body.appendChild(s1);
+        }
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadBotpress, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadBotpress, 4500); });
+      })();
+    </script>
 </body>
 
 </html>

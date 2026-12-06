@@ -19,12 +19,19 @@
     <meta name="description"
         content="Amee Technology builds custom software, AI automation, and web solutions to scale businesses across Nigeria and beyond. Contact us today." />
     <link rel="canonical" href="https://ameetechnology.com.ng/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="images/hero-poster.webp">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Montserrat:wght@400;700&family=Poppins:wght@300;400;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
         integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Montserrat:wght@400;700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </noscript>
     <link rel="icon" href="images/ameelogo.png" type="image/png">
     
     <!-- Open Graph Tags -->
@@ -46,17 +53,6 @@
     <meta name="twitter:creator" content="@ameetech">
 
     <link rel="stylesheet" href="style.css">
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'ha,ar,fr,yo,ig', // Hausa, Arabic, French, Yoruba, Igbo
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-            }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript"
-        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <title>Amee Technology | Custom Software, AI & Digital Solutions</title>
     <script type="application/ld+json">
@@ -127,9 +123,7 @@
     <header class="home-hero-header">
         <!-- Ambient Hero Video Background -->
         <div class="hero-video-container" aria-hidden="true">
-            <video class="hero-video-media" autoplay loop muted playsinline preload="auto">
-                <source src="hero.mp4" type="video/mp4">
-            </video>
+            <video class="hero-video-media" autoplay loop muted playsinline preload="none" poster="images/hero-poster.webp" data-src="hero.mp4"></video>
             <div class="hero-video-backdrop"></div>
         </div>
 
@@ -1339,9 +1333,43 @@
     </footer>
     <!-- end of the footer element  -->
 
-    <script src="script.js"></script>
-    <script src="https://cdn.botpress.cloud/webchat/v3.0/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2025/06/30/15/20250630152658-P6EIT7RC.js"></script>
+    <script src="script.js" defer></script>
+    <script>
+      (function () {
+        // Lazy-load desktop hero video after initial paint
+        window.addEventListener('load', function () {
+          var v = document.querySelector('.hero-video-media[data-src]');
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (v && window.innerWidth > 768 && !(conn && conn.saveData)) {
+            setTimeout(function () {
+              v.src = v.getAttribute('data-src');
+              v.load();
+              v.play().catch(function () {});
+            }, 1200);
+          }
+        });
+        // Defer Botpress chat widget until interaction or idle
+        var bpLoaded = false;
+        function loadBotpress() {
+          if (bpLoaded) return;
+          bpLoaded = true;
+          var s1 = document.createElement('script');
+          s1.src = 'https://cdn.botpress.cloud/webchat/v3.0/inject.js';
+          s1.async = true;
+          s1.onload = function () {
+            var s2 = document.createElement('script');
+            s2.src = 'https://files.bpcontent.cloud/2025/06/30/15/20250630152658-P6EIT7RC.js';
+            s2.async = true;
+            document.body.appendChild(s2);
+          };
+          document.body.appendChild(s1);
+        }
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadBotpress, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadBotpress, 4500); });
+      })();
+    </script>
 </body>
 
 </html>
