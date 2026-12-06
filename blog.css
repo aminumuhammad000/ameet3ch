@@ -3669,3 +3669,16 @@ body {
 .toc-desktop-widget.is-collapsed .toc-sidebar-list {
   display: none !important;
 }
+
+/* Defensive Mobile Overflow Protection for Code Blocks & Tables */
+.article-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+}

@@ -27,11 +27,12 @@
   }
 
   // Save consent to localStorage
-  function saveConsent(analytics, functional) {
+  function saveConsent(analytics, functional, advertising) {
     var consentData = {
       necessary: true,
       analytics: Boolean(analytics),
       functional: Boolean(functional),
+      advertising: Boolean(advertising),
       timestamp: Date.now(),
       version: CONSENT_VERSION
     };
@@ -40,21 +41,25 @@
     } catch (e) {
       /* ignore storage errors */
     }
-    applyGtagConsent(consentData.analytics);
+    applyGtagConsent(consentData.analytics, consentData.advertising);
     if (!consentData.analytics) {
       purgeAnalyticsCookies();
     }
     return consentData;
   }
 
-  // Google Analytics Consent Mode Handler
-  function applyGtagConsent(isGranted) {
+  // Google Analytics & AdSense Consent Mode Handler
+  function applyGtagConsent(analyticsGranted, advertisingGranted) {
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
     }
+    var adState = advertisingGranted ? 'granted' : 'denied';
     gtag('consent', 'update', {
-      analytics_storage: isGranted ? 'granted' : 'denied'
+      analytics_storage: analyticsGranted ? 'granted' : 'denied',
+      ad_storage: adState,
+      ad_user_data: adState,
+      ad_personalization: adState
     });
   }
 
@@ -64,11 +69,12 @@
   function gtagInit() {
     window.dataLayer.push(arguments);
   }
+  var initAdState = initialSaved && initialSaved.advertising ? 'granted' : 'denied';
   gtagInit('consent', 'default', {
     analytics_storage: initialSaved && initialSaved.analytics ? 'granted' : 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
+    ad_storage: initAdState,
+    ad_user_data: initAdState,
+    ad_personalization: initAdState
   });
 
   // Purge Google Analytics tracking cookies when user rejects
@@ -388,12 +394,12 @@
     document.body.appendChild(banner);
 
     document.getElementById('amee-cb-accept-all').addEventListener('click', function () {
-      saveConsent(true, true);
+      saveConsent(true, true, true);
       banner.remove();
     });
 
     document.getElementById('amee-cb-reject-all').addEventListener('click', function () {
-      saveConsent(false, true);
+      saveConsent(false, true, false);
       banner.remove();
     });
 
@@ -411,7 +417,7 @@
       existingOverlay.remove();
     }
 
-    var saved = getSavedConsent() || { necessary: true, analytics: false, functional: true };
+    var saved = getSavedConsent() || { necessary: true, analytics: false, functional: true, advertising: false };
 
     var overlay = document.createElement('div');
     overlay.id = 'amee-cookie-modal-overlay';
@@ -467,6 +473,19 @@
           </div>
         </div>
 
+        <div class="amee-cookie-group">
+          <div class="amee-group-header">
+            <span class="amee-group-title">Advertising (Google AdSense)</span>
+            <label class="amee-switch" aria-label="Toggle Advertising Cookies">
+              <input type="checkbox" id="amee-pref-advertising" ${saved.advertising ? 'checked' : ''}>
+              <span class="amee-slider"></span>
+            </label>
+          </div>
+          <div class="amee-group-desc">
+            Allows Google AdSense on blog and article pages to use cookies for ad delivery and personalized advertising. You can also opt out via Google Ads Settings.
+          </div>
+        </div>
+
         <div class="amee-modal-footer">
           <button id="amee-modal-reject" class="amee-btn amee-btn-secondary">Reject All</button>
           <button id="amee-modal-save" class="amee-btn amee-btn-primary">Save Preferences</button>
@@ -496,7 +515,7 @@
     });
 
     document.getElementById('amee-modal-reject').addEventListener('click', function () {
-      saveConsent(false, false);
+      saveConsent(false, false, false);
       closeModal();
       var banner = document.getElementById('amee-cookie-banner');
       if (banner) banner.remove();
@@ -505,7 +524,8 @@
     document.getElementById('amee-modal-save').addEventListener('click', function () {
       var analyticsChecked = document.getElementById('amee-pref-analytics').checked;
       var functionalChecked = document.getElementById('amee-pref-functional').checked;
-      saveConsent(analyticsChecked, functionalChecked);
+      var advertisingChecked = document.getElementById('amee-pref-advertising').checked;
+      saveConsent(analyticsChecked, functionalChecked, advertisingChecked);
       closeModal();
       var banner = document.getElementById('amee-cookie-banner');
       if (banner) banner.remove();
