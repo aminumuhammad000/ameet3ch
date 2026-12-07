@@ -3682,3 +3682,139 @@ body {
   max-width: 100%;
   height: auto;
 }
+
+/* Reusable GoogleReviewCTA Component */
+.google-review-cta-section {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.article-content .google-review-cta-section,
+.article-main .google-review-cta-section {
+  max-width: 100%;
+  margin: 32px 0;
+  padding: 0;
+}
+
+.google-review-cta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 30px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.google-review-cta-content {
+  flex: 1 1 520px;
+}
+
+.google-review-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.google-g-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.google-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #f59e0b;
+  font-size: 0.72rem;
+  margin-left: 4px;
+}
+
+.google-review-cta-title {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.google-review-cta-desc {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: #334155;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.google-review-cta-support {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.google-review-cta-action {
+  flex: 0 0 auto;
+}
+
+.google-review-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  background: #0f172a;
+  color: #ffffff !important;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.google-review-cta-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+}
+
+.google-review-cta-btn:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .google-review-cta-section {
+    padding: 0 16px;
+    margin: 24px auto;
+  }
+
+  .google-review-cta-card {
+    padding: 22px 20px;
+    gap: 18px;
+  }
+
+  .google-review-cta-action {
+    width: 100%;
+  }
+
+  .google-review-cta-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

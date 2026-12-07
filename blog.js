@@ -383,4 +383,98 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setCollapsed(window.innerWidth <= 1024);
     });
+
+    // ── 9. Reusable GoogleReviewCTA Component (Global Blog Articles Only) ──
+    const GOOGLE_REVIEW_CONFIG = Object.freeze({
+        reviewUrl: 'https://g.page/r/Ca8DqtzxZSS2EAE/review',
+        heading: 'Have You Worked With Amee Technology?',
+        paragraphs: [
+            "Your experience matters to us. If you have used Amee Technology's services, we would appreciate your honest feedback.",
+            'Your review helps other Nigerian businesses make informed decisions when choosing a technology partner. It also helps us understand what we are doing well and where we can improve.'
+        ],
+        buttonText: 'Write a Google Review',
+        supportingText: 'Share your genuine experience with Amee Technology on Google.'
+    });
+
+    const isBlogHomepage = Boolean(document.getElementById('blog-grid')) ||
+        /\/blog\/(index\.html)?$/.test(window.location.pathname);
+    const isBlogArticlePage = !isBlogHomepage && (
+        Boolean(document.querySelector('.article-content, .article-layout, .article-hero')) ||
+        /\/blog\/[^/]+\/?/.test(window.location.pathname)
+    );
+
+    function createGoogleReviewCTA(config) {
+        const section = document.createElement('section');
+        section.id = 'google-review-cta';
+        section.className = 'google-review-cta-section';
+        section.setAttribute('aria-labelledby', 'google-review-cta-heading');
+
+        section.innerHTML = `
+            <div class="google-review-cta-card">
+                <div class="google-review-cta-content">
+                    <div class="google-review-cta-badge">
+                        <span class="google-g-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21.805 10.023H12.2v3.955h5.523c-.238 1.275-.961 2.356-2.048 3.08v2.56h3.314c1.94-1.786 3.06-4.417 3.06-7.537 0-.702-.063-1.377-.244-2.058z" fill="#4285F4"/>
+                                <path d="M12.2 22c2.768 0 5.09-.918 6.787-2.382l-3.314-2.56c-.918.615-2.092.98-3.473.98-2.671 0-4.934-1.804-5.743-4.23H3.03v2.642C4.718 19.804 8.192 22 12.2 22z" fill="#34A853"/>
+                                <path d="M6.457 13.808A5.99 5.99 0 0 1 6.143 12c0-.628.113-1.236.314-1.808V7.55H3.03A9.99 9.99 0 0 0 2 12c0 1.613.386 3.14 1.03 4.45l3.427-2.642z" fill="#FBBC05"/>
+                                <path d="M12.2 5.962c1.505 0 2.857.517 3.921 1.533l2.94-2.94C17.285 2.9 14.963 2 12.2 2 8.192 2 4.718 4.196 3.03 7.55l3.427 2.642C7.266 7.766 9.529 5.962 12.2 5.962z" fill="#EA4335"/>
+                            </svg>
+                        </span>
+                        <span>Google Customer Feedback</span>
+                        <span class="google-review-stars" aria-hidden="true">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+                    <h2 id="google-review-cta-heading" class="google-review-cta-title"></h2>
+                    <p class="google-review-cta-desc"></p>
+                    <p class="google-review-cta-desc"></p>
+                    <p class="google-review-cta-support"></p>
+                </div>
+                <div class="google-review-cta-action">
+                    <a class="google-review-cta-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                        <span></span>
+                    </a>
+                </div>
+            </div>
+        `;
+
+        section.querySelector('.google-review-cta-title').textContent = config.heading;
+        const descEls = section.querySelectorAll('.google-review-cta-desc');
+        descEls[0].textContent = config.paragraphs[0];
+        descEls[1].textContent = config.paragraphs[1];
+        section.querySelector('.google-review-cta-support').textContent = config.supportingText;
+
+        const btn = section.querySelector('.google-review-cta-btn');
+        btn.href = config.reviewUrl;
+        btn.querySelector('span').textContent = config.buttonText;
+        btn.addEventListener('click', () => {
+            trackEvent('google_review_cta_click', {
+                destination: config.reviewUrl,
+                source_page: window.location.pathname
+            });
+        });
+
+        return section;
+    }
+
+    if (isBlogArticlePage && !document.getElementById('google-review-cta')) {
+        const reviewCTA = createGoogleReviewCTA(GOOGLE_REVIEW_CONFIG);
+        const relatedSection = document.querySelector('.related-articles-section');
+        const articleLayout = document.querySelector('.article-layout');
+        const footer = document.querySelector('footer');
+
+        if (relatedSection && relatedSection.parentNode) {
+            relatedSection.parentNode.insertBefore(reviewCTA, relatedSection);
+        } else if (articleLayout && articleLayout.parentNode) {
+            articleLayout.parentNode.insertBefore(reviewCTA, articleLayout.nextSibling);
+        } else if (footer && footer.parentNode) {
+            footer.parentNode.insertBefore(reviewCTA, footer);
+        }
+    }
 });
