@@ -31,7 +31,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://ameetechnology.com.ng/blog/how-to-make-your-business-rank-on-google-nigeria/">
     <meta property="article:published_time" content="2026-12-07T11:45:00+01:00">
-    <meta property="article:modified_time" content="2026-12-07T11:45:00+01:00">
+    <meta property="article:modified_time" content="2026-12-07T12:00:00+01:00">
     <meta property="article:author" content="Aminu Muhammad">
     <meta property="article:section" content="SEO &amp; Digital Growth">
 
@@ -57,6 +57,179 @@
     <!-- Core Stylesheets -->
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/blog.css?v=20261204">
+    <style>
+        .seo-cta-inline {
+            margin: 24px 0;
+            padding: 20px 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #6366f1;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .seo-cta-inline p {
+            margin: 0;
+            font-size: 0.96rem;
+            color: #1e293b;
+            font-weight: 500;
+            flex: 1 1 260px;
+        }
+        .seo-cta-inline .seo-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .seo-cta-inline .seo-cta-btn:hover {
+            background: #4338ca;
+        }
+        .google-preview-card {
+            margin: 24px 0;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .google-preview-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .google-search-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin: 18px 0 14px;
+        }
+        .google-search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .google-search-btn:hover {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+        .google-search-btn span.query-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .google-search-disclaimer {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .conversion-journey {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 10px;
+            margin: 22px 0 26px;
+        }
+        .journey-step {
+            flex: 1 1 140px;
+            padding: 16px 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .journey-step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .journey-step h4 {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .journey-step p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+        .journey-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-size: 1rem;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 22px 0;
+        }
+        .process-card {
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .process-card-step {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4f46e5;
+            margin-bottom: 6px;
+        }
+        .process-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.02rem;
+            color: #0f172a;
+        }
+        .process-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+        @media (max-width: 768px) {
+            .journey-arrow {
+                display: none;
+            }
+            .journey-step {
+                flex: 1 1 100%;
+                text-align: left;
+            }
+        }
+    </style>
     <!-- Google AdSense (Blog Only) -->
     <meta name="google-adsense-account" content="ca-pub-3348877456530948">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3348877456530948"
@@ -187,13 +360,14 @@
                         <a href="#example-bag-seller" class="toc-link">3. Example: Bag Seller in Kano</a>
                         <a href="#example-snack-business" class="toc-link">4. Example: Snack Business</a>
                         <a href="#example-amee-technology" class="toc-link">5. Real Example: Amee Technology</a>
-                        <a href="#optimise-website" class="toc-link">6. Website SEO Practices</a>
-                        <a href="#google-maps" class="toc-link">7. Google Maps &amp; Local SEO</a>
-                        <a href="#why-both" class="toc-link">8. Why You Need Both</a>
-                        <a href="#business-benefits" class="toc-link">9. Business Benefits of SEO</a>
-                        <a href="#ameetech-seo-services" class="toc-link">10. How Amee Technology Helps</a>
-                        <a href="#contact-seo" class="toc-link">11. Get More Visible on Google</a>
-                        <a href="#faq" class="toc-link">12. Frequently Asked Questions</a>
+                        <a href="#how-seo-converts" class="toc-link">6. How SEO Converts Visitors</a>
+                        <a href="#optimise-website" class="toc-link">7. Website SEO Practices</a>
+                        <a href="#google-maps" class="toc-link">8. Google Maps &amp; Local SEO</a>
+                        <a href="#why-both" class="toc-link">9. Why You Need Both</a>
+                        <a href="#business-benefits" class="toc-link">10. Business Benefits of SEO</a>
+                        <a href="#ameetech-seo-services" class="toc-link">11. Our SEO &amp; Growth Services</a>
+                        <a href="#how-we-help" class="toc-link">12. Our 6-Stage SEO Process</a>
+                        <a href="#faq" class="toc-link">13. Frequently Asked Questions</a>
                     </nav>
                 </details>
             </div>
@@ -209,6 +383,14 @@
                 <p>
                     Today, thousands of Nigerians use Google to find products, services, suppliers, and solutions. Yet many small and medium-sized businesses depend entirely on Instagram, Facebook, WhatsApp status updates, and referrals. While those channels are useful, they do not replace reaching people who are actively searching Google for what you sell. In this guide, we explain how Nigerian SMEs can use Local SEO and broader website SEO to become more visible on Google, using Amee Technology as a real-world example.
                 </p>
+
+                <!-- CTA 1: Near the introduction -->
+                <div class="seo-cta-inline">
+                    <p>Want to know why your business is not appearing on Google? Let us assess your current online visibility.</p>
+                    <a href="/contact" class="seo-cta-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Request Visibility Assessment
+                    </a>
+                </div>
             </section>
 
             <!-- 1. What Is SEO and How Can It Help Your Business? -->
@@ -322,28 +504,112 @@
             <section id="example-amee-technology" class="article-section">
                 <h2>5. A Real Example: How Amee Technology Uses SEO to Reach Customers Across Nigeria</h2>
                 <p>
-                    Amee Technology is based in Kano, Nigeria, and provides website development, software engineering, mobile application development, VTU application development, and digital growth services. Because business owners in Lagos, Abuja, Kaduna, and beyond need these exact services, we do not rely solely on our homepage. Instead, we build dedicated pages around what people search for.
+                    Amee Technology is based in Kano, Nigeria, and provides website development, software engineering, mobile application development, VTU application development, and digital growth services. Because business owners in Lagos, Abuja, Kaduna, and other states need these exact services, we do not rely solely on our homepage. Instead, we target different search intents with dedicated pages, useful educational content, internal links, and Local SEO.
                 </p>
 
-                <h3>Example 1: VTU Application Development in Nigeria</h3>
+                <h3>Local Search Intent vs. National Search Intent</h3>
                 <p>
-                    Open Google and search for <strong>VTU app developer in Nigeria</strong>, or visit our dedicated <a href="/vtu-app-development/">VTU Application Development page</a>. It focuses specifically on VTU platforms, covering airtime and data vending, reseller systems, automated wallet funding, virtual accounts, electricity and cable TV bill payments, and developer APIs. Giving Google a dedicated, detailed page helps both search engines and prospective clients understand our exact capabilities.
+                    A local keyword such as <strong>&ldquo;Web designer in Kano&rdquo;</strong> comes from a business owner looking for a trusted team within or near Kano. By contrast, a national keyword such as <strong>&ldquo;VTU app developer in Nigeria&rdquo;</strong> comes from an entrepreneur anywhere in the country who wants a specialised software partner. Matching each intent with its own focused service page, supporting blog articles, and clear internal links helps Google understand exactly when to show each page.
                 </p>
 
-                <h3>Example 2: Website Design and Development in Kano</h3>
+                <h3>Example 1: VTU Application Development in Nigeria (National Intent)</h3>
                 <p>
-                    Now try searching for <strong>Web designer in Kano</strong> or <strong>Website design company in Kano</strong>, or visit our <a href="/website-design-kano/">Website Design Kano page</a>. This page targets businesses in Kano and surrounding areas, covering business websites, e-commerce development, technical SEO, and local search optimisation.
+                    Our dedicated <a href="https://ameetechnology.com.ng/vtu-app-development/">VTU Application Development page</a> focuses specifically on VTU platforms, covering airtime and data vending, reseller systems, automated wallet funding, virtual accounts, electricity and cable TV bill payments, and developer APIs. Supporting guides such as our <a href="/blog/how-to-build-a-vtu-application-in-nigeria/">VTU application development guide</a> link back to this service page, reinforcing topical relevance for searchers across Nigeria.
                 </p>
 
+                <h3>Example 2: Website Design and Development in Kano (Local Intent)</h3>
                 <p>
-                    <strong>What to learn from this:</strong> One business can combine different SEO strategies, using Local SEO to capture city-specific clients and national service pages to attract enquiries from across Nigeria. <em>(Note: Google search results vary by location, device, search history, and competition; the takeaway is how targeted service pages build lasting visibility.)</em>
+                    Our <a href="https://ameetechnology.com.ng/website-design-kano/">Website Design Kano page</a> targets businesses in Kano and surrounding areas, covering corporate websites, e-commerce development, technical SEO, and Local SEO. Combined with consistent local business details and supporting articles, it shows how Local SEO and website SEO work together under one domain.
                 </p>
+
+                <div class="google-preview-card">
+                    <h3><i class="fa-brands fa-google" style="color:#4f46e5;"></i> See How Amee Technology Appears on Google</h3>
+                    <p style="margin-bottom: 0; font-size: 0.94rem; color: #334155;">
+                        You can verify these examples yourself by running either search directly on Google:
+                    </p>
+                    <div class="google-search-links">
+                        <a href="https://www.google.com/search?q=VTU+app+developer+in+Nigeria" target="_blank" rel="noopener noreferrer" class="google-search-btn">
+                            <span class="query-label"><i class="fa-solid fa-magnifying-glass" style="color:#4f46e5;"></i> &ldquo;VTU app developer in Nigeria&rdquo;</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" style="color:#64748b;"></i>
+                        </a>
+                        <a href="https://www.google.com/search?q=web+designer+in+Kano" target="_blank" rel="noopener noreferrer" class="google-search-btn">
+                            <span class="query-label"><i class="fa-solid fa-magnifying-glass" style="color:#4f46e5;"></i> &ldquo;Web designer in Kano&rdquo;</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" style="color:#64748b;"></i>
+                        </a>
+                    </div>
+                    <p class="google-search-disclaimer">
+                        <strong>Note:</strong> Google search results can vary based on your location, device, search history, competition, and other factors. No agency can guarantee a specific ranking position, and these links are provided purely so you can observe how dedicated service pages support search visibility.
+                    </p>
+                </div>
+
+                <!-- CTA 2: After the Amee Technology case study -->
+                <div class="seo-cta-inline">
+                    <p>Your business can also build visibility on Google. Explore our SEO and website growth services.</p>
+                    <a href="/services/growth-marketing" class="seo-cta-btn">
+                        <i class="fa-solid fa-arrow-right"></i> Explore Growth Services
+                    </a>
+                </div>
             </section>
 
-            <!-- 6. How to Optimise Your Website So Google Can Understand Your Business -->
+            <!-- 6. How SEO Converts Visitors into Paying Customers -->
+            <section id="how-seo-converts" class="article-section">
+                <h2>6. How SEO Converts Visitors into Paying Customers</h2>
+                <p>
+                    Appearing on Google is only half the job. What happens after someone clicks your link determines whether that visit turns into revenue. Every successful SEO strategy follows a clear customer conversion journey:
+                </p>
+
+                <div class="conversion-journey" aria-label="SEO Customer Conversion Journey">
+                    <div class="journey-step">
+                        <span class="journey-step-num">1</span>
+                        <h4>Google Search</h4>
+                        <p>A buyer searches for a product, supplier, or service.</p>
+                    </div>
+                    <div class="journey-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="journey-step">
+                        <span class="journey-step-num">2</span>
+                        <h4>Website Discovery</h4>
+                        <p>They spot your relevant page and click through.</p>
+                    </div>
+                    <div class="journey-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="journey-step">
+                        <span class="journey-step-num">3</span>
+                        <h4>Evaluation</h4>
+                        <p>They review products, prices, photos, and trust signals.</p>
+                    </div>
+                    <div class="journey-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="journey-step">
+                        <span class="journey-step-num">4</span>
+                        <h4>Enquiry</h4>
+                        <p>They message you on WhatsApp, call, or submit a form.</p>
+                    </div>
+                    <div class="journey-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="journey-step">
+                        <span class="journey-step-num">5</span>
+                        <h4>Conversion</h4>
+                        <p>You answer questions and close the sale or order.</p>
+                    </div>
+                </div>
+
+                <p>
+                    Consider a practical Nigerian example: a retailer searches Google for <em>&ldquo;wholesale handbags in Nigeria&rdquo;</em>. They discover your website, browse your wholesale handbag categories, check minimum order quantities and pricing, click your WhatsApp button to confirm stock and delivery to their state, and place an order.
+                </p>
+                <p>
+                    This is why ranking alone is not enough. If a visitor lands on a slow, confusing page with no clear pricing or contact button, they will leave for a competitor. To convert search traffic into paying customers, your website also needs:
+                </p>
+                <ul>
+                    <li><strong>Clear product and service information:</strong> State what you sell, specifications, quantities, and delivery options.</li>
+                    <li><strong>Trustworthy business details:</strong> Display your real location, business name, authentic photos, and customer reviews.</li>
+                    <li><strong>Good website speed and mobile usability:</strong> Ensure pages load fast and read comfortably on Nigerian smartphones.</li>
+                    <li><strong>Visible contact and enquiry options:</strong> Make WhatsApp, phone numbers, and contact forms easy to find.</li>
+                    <li><strong>Clear calls to action:</strong> Guide visitors on the exact next step to request a quote or place an order.</li>
+                    <li><strong>Relevant landing pages:</strong> Send each search query to the specific product or service page rather than a generic homepage. For online stores, see our <a href="/blog/how-to-create-ecommerce-website-nigeria/">guide to creating an e-commerce website in Nigeria</a>.</li>
+                </ul>
+            </section>
+
+            <!-- 7. How to Optimise Your Website So Google Can Understand Your Business -->
             <section id="optimise-website" class="article-section">
-                <h2>6. How to Optimise Your Website So Google Can Understand Your Business</h2>
-                <p>Having a website is only the first step. You also need to ensure Google can discover, understand, and index your pages.</p>
+                <h2>7. How to Optimise Your Website So Google Can Understand Your Business</h2>
+                <p>Having a website is only the first step. You also need to ensure Google can discover, understand, and index your pages. For a deeper look at technical basics, read our <a href="/blog/seo-fundamentals-for-nigerian-businesses/">SEO fundamentals guide for Nigerian businesses</a>.</p>
 
                 <h3>1. Create a Dedicated Page for Every Important Service</h3>
                 <p>
@@ -376,9 +642,9 @@
                 </p>
             </section>
 
-            <!-- 7. How to Improve Your Local SEO and Appear in Google Maps -->
+            <!-- 8. How to Improve Your Local SEO and Appear in Google Maps -->
             <section id="google-maps" class="article-section">
-                <h2>7. How to Improve Your Local SEO and Appear in Google Maps</h2>
+                <h2>8. How to Improve Your Local SEO and Appear in Google Maps</h2>
                 <p>
                     If your business serves customers in a specific city or region, create or claim your <a href="https://www.google.com/business/" target="_blank" rel="noopener noreferrer">Google Business Profile</a> and follow these steps:
                 </p>
@@ -397,17 +663,17 @@
                 </p>
             </section>
 
-            <!-- 8. Why Your Business Needs Both Local SEO and Website SEO -->
+            <!-- 9. Why Your Business Needs Both Local SEO and Website SEO -->
             <section id="why-both" class="article-section">
-                <h2>8. Why Your Business Needs Both Local SEO and Website SEO</h2>
+                <h2>9. Why Your Business Needs Both Local SEO and Website SEO</h2>
                 <p>
                     Relying only on a Google Business Profile or launching a website without SEO leaves opportunities on the table. A fashion business in Kano can use Local SEO to attract nearby shoppers while using website SEO to target <em>custom clothing</em>, <em>corporate uniforms suppliers in Nigeria</em>, and <em>wholesale fashion</em>. Likewise, a snack manufacturer can capture local event catering while attracting interstate distributors. You do not have to choose between the two. A well-planned strategy combines both.
                 </p>
             </section>
 
-            <!-- 9. The Business Benefits of Ranking on Google -->
+            <!-- 10. The Business Benefits of Ranking on Google -->
             <section id="business-benefits" class="article-section">
-                <h2>9. The Business Benefits of Ranking on Google</h2>
+                <h2>10. The Business Benefits of Ranking on Google</h2>
                 <ul>
                     <li><strong>More customer discovery:</strong> People find your business while actively searching for your products and services.</li>
                     <li><strong>More qualified enquiries:</strong> Reach buyers who already have intent to purchase or request a quote.</li>
@@ -419,51 +685,81 @@
                 </ul>
             </section>
 
-            <!-- 10. Let Amee Technology Help Your Business Rank on Google -->
+            <!-- 11. Let Amee Technology Help Your Business Rank on Google -->
             <section id="ameetech-seo-services" class="article-section">
-                <h2>10. Let Amee Technology Help Your Business Rank on Google</h2>
+                <h2>11. Partner with Amee Technology to Grow Your Search Visibility</h2>
                 <p>
-                    At Amee Technology, we help Nigerian businesses build stronger online visibility through website development, Local SEO, and broader search engine optimisation. We do not stop at Google Maps; we optimise your entire website to compete in organic Google search.
+                    At Amee Technology, we work as a business growth and search visibility partner, not just a Google Business Profile setup provider. We align your website structure, technical health, local presence, and content around the actual commercial searches your customers make.
+                </p>
+                <p>
+                    <strong>Already have a website?</strong> You do not always need to rebuild from scratch. We can audit your existing website first to identify technical bottlenecks, missing keywords, and conversion gaps before recommending targeted improvements.
                 </p>
 
-                <h3>Our SEO and Digital Visibility Services</h3>
+                <h3>Our SEO and Search Visibility Services</h3>
                 <ul>
-                    <li><strong>Local SEO:</strong> Improve visibility for location-based searches across Kano, Lagos, Abuja, Kaduna, Port Harcourt, and beyond.</li>
-                    <li><strong>Google Business Profile Optimisation:</strong> Set up and optimise categories, services, photographs, and review workflows.</li>
-                    <li><strong>Website SEO Optimisation:</strong> Improve page titles, meta descriptions, headings, technical SEO, speed, mobile UX, internal linking, crawlability, and structured data.</li>
-                    <li><strong>Keyword Research &amp; Strategy:</strong> Map high-intent search terms to the right pages instead of targeting everything on one page.</li>
-                    <li><strong>SEO Content Development:</strong> Create service pages, product descriptions, and helpful articles tailored to your audience.</li>
-                    <li><strong>Business Website Development:</strong> Build fast, mobile-friendly websites designed to convert visitors and support SEO.</li>
-                    <li><strong>SEO Performance Monitoring:</strong> Track impressions, clicks, and enquiries using Google Search Console.</li>
+                    <li><strong>Local SEO:</strong> Improve visibility for location-based searches across Kano, Lagos, Abuja, Kaduna, Port Harcourt, and other Nigerian markets.</li>
+                    <li><strong>Google Business Profile Optimisation:</strong> Set up and refine business categories, service areas, products, photographs, and customer review workflows.</li>
+                    <li><strong>Website SEO and Technical SEO:</strong> Optimise page titles, meta descriptions, heading hierarchy, page speed, mobile usability, internal linking, indexing, and structured data.</li>
+                    <li><strong>Keyword Research:</strong> Identify what your target buyers and B2B clients actually search for and map terms to dedicated pages.</li>
+                    <li><strong>Competitor Analysis:</strong> Evaluate competing Nigerian businesses to uncover gaps in their content, keywords, and local visibility.</li>
+                    <li><strong>SEO Content Strategy:</strong> Plan and create high-value service pages, product pages, and educational guides that support buyer decisions.</li>
+                    <li><strong>Website Development and Optimisation:</strong> Build fast, mobile-friendly websites or upgrade existing ones to convert search visitors into enquiries.</li>
+                    <li><strong>Search Performance Monitoring:</strong> Track impressions, clicks, and indexing health using Google Search Console and Google Business Profile performance data.</li>
                 </ul>
 
                 <p>
-                    Whether you run a fashion brand, bag or shoe store, snack manufacturing plant, supermarket, wholesale distribution company, restaurant, school, real estate firm, construction company, or tech startup anywhere in Nigeria, we can tailor an SEO roadmap to your market.
+                    Whether you run a fashion brand, bag or shoe store, snack manufacturing plant, supermarket, wholesale distribution company, restaurant, school, real estate firm, construction company, or tech startup, we tailor our approach to your business goals and target market. You can also explore our <a href="/blog/digital-growth-solutions-for-smes/">digital growth solutions for SMEs</a> and <a href="/blog/complete-marketing-framework-small-businesses/">marketing framework for small businesses</a>.
                 </p>
             </section>
 
-            <!-- 11. Want Your Business to Become More Visible on Google? -->
-            <section id="contact-seo" class="article-section">
-                <h2>11. Want Your Business to Become More Visible on Google?</h2>
+            <!-- 12. How We Help Businesses Improve Their Google Visibility -->
+            <section id="how-we-help" class="article-section">
+                <h2>12. How We Help Businesses Improve Their Google Visibility</h2>
                 <p>
-                    Every day, potential customers search Google for the exact products, suppliers, and services you offer. Do not leave your business dependent solely on social media algorithms and referrals while competitors invest in websites and SEO.
+                    Every SEO engagement follows a structured six-stage process. The exact scope of work depends on your business model, competition, and the current condition of your website.
                 </p>
 
-                <div class="feature-callout" style="margin: 24px 0;">
-                    <h4><i class="fa-solid fa-address-card"></i> Contact Amee Technology for a Website &amp; SEO Consultation</h4>
-                    <ul style="margin-bottom: 0;">
-                        <li><strong>Website:</strong> <a href="https://ameetechnology.com.ng/">https://ameetechnology.com.ng/</a></li>
-                        <li><strong>Website Development:</strong> <a href="/website-design-kano/">https://ameetechnology.com.ng/website-design-kano/</a></li>
-                        <li><strong>SEO &amp; Growth Services:</strong> <a href="/services/">https://ameetechnology.com.ng/services/</a></li>
-                        <li><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/2348100015498" target="_blank" rel="noopener noreferrer">+234 810 001 5498</a></li>
-                        <li><strong>Email:</strong> <a href="mailto:support@ameetechnology.com.ng">support@ameetechnology.com.ng</a></li>
-                    </ul>
+                <div class="process-grid">
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 1</div>
+                        <h3>Business Assessment</h3>
+                        <p>Understand your business, products or services, target customers, and priority locations.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 2</div>
+                        <h3>Keyword Research</h3>
+                        <p>Identify the exact terms and questions potential customers type into Google.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 3</div>
+                        <h3>Competitor Analysis</h3>
+                        <p>Examine competing businesses and see how they capture search visibility.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 4</div>
+                        <h3>Website &amp; Local SEO Audit</h3>
+                        <p>Identify technical errors, content gaps, and local search issues holding your site back.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 5</div>
+                        <h3>Strategy &amp; Implementation</h3>
+                        <p>Apply on-page, technical, content, and Google Business Profile improvements.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-card-step">Stage 6</div>
+                        <h3>Monitoring &amp; Improvement</h3>
+                        <p>Track search performance in Google Search Console and refine the strategy over time.</p>
+                    </div>
                 </div>
+
+                <p>
+                    <strong>Supporting Guides:</strong> As you plan your online presence, you may also find our guides on <a href="/blog/how-to-plan-a-business-website/">how to plan a business website</a> and <a href="/blog/seo-fundamentals-for-nigerian-businesses/">SEO fundamentals for Nigerian businesses</a> helpful.
+                </p>
             </section>
 
-            <!-- 12. Frequently Asked Questions -->
+            <!-- 13. Frequently Asked Questions -->
             <section id="faq" class="article-section">
-                <h2>12. Frequently Asked Questions</h2>
+                <h2>13. Frequently Asked Questions</h2>
 
                 <div class="faq-list">
                     <details class="faq-item" open>
@@ -531,18 +827,18 @@
                 </div>
             </section>
 
-            <!-- Conversion / CTA Strip -->
+            <!-- CTA 3: Final Conversion / CTA Strip -->
             <section id="contact-consultation" class="cta-strip">
                 <div class="cta-strip-text">
-                    <h3>Ready to make your business easier to find on Google?</h3>
-                    <p>Tell us what your business does and who you want to reach. Chat with Amee Technology today.</p>
+                    <h3>Ready to help more customers discover your business on Google?</h3>
+                    <p>Tell us what your business does, where you operate, and who you want to reach. Contact us at <a href="mailto:support@ameetechnology.com.ng" style="color:inherit;text-decoration:underline;">support@ameetechnology.com.ng</a> or +234 810 001 5498.</p>
                 </div>
                 <div class="cta-strip-actions">
-                    <a href="https://wa.me/2348100015498?text=Hello%20Amee%20Technology%2C%20I%20would%20like%20to%20discuss%20SEO%20and%20website%20development%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="cta-strip-btn cta-strip-btn--primary" data-cta="primary">
-                        <i class="fa-brands fa-whatsapp"></i> +234 810 001 5498
+                    <a href="/contact" class="cta-strip-btn cta-strip-btn--primary" data-cta="primary">
+                        <i class="fa-solid fa-calendar-check"></i> Request an SEO Consultation
                     </a>
-                    <a href="tel:+2348100015498" class="cta-strip-btn cta-strip-btn--secondary">
-                        <i class="fa-solid fa-phone"></i> Call Us
+                    <a href="https://wa.me/2348100015498?text=Hello%20Amee%20Technology%2C%20I%20would%20like%20to%20request%20an%20SEO%20consultation%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="cta-strip-btn cta-strip-btn--secondary">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
                     </a>
                 </div>
             </section>
@@ -560,14 +856,15 @@
                     <a href="#local-vs-website-seo" class="toc-link">2. Local vs Website SEO</a>
                     <a href="#example-bag-seller" class="toc-link">3. Bag Seller Example</a>
                     <a href="#example-snack-business" class="toc-link">4. Snack Business Example</a>
-                    <a href="#example-amee-technology" class="toc-link">5. Amee Technology Example</a>
-                    <a href="#optimise-website" class="toc-link">6. Website SEO Practices</a>
-                    <a href="#google-maps" class="toc-link">7. Google Maps &amp; Local SEO</a>
-                    <a href="#why-both" class="toc-link">8. Why You Need Both</a>
-                    <a href="#business-benefits" class="toc-link">9. Benefits of Ranking</a>
-                    <a href="#ameetech-seo-services" class="toc-link">10. Our SEO Services</a>
-                    <a href="#contact-seo" class="toc-link">11. Consultation</a>
-                    <a href="#faq" class="toc-link">12. FAQs</a>
+                    <a href="#example-amee-technology" class="toc-link">5. Amee Technology Case Study</a>
+                    <a href="#how-seo-converts" class="toc-link">6. How SEO Converts</a>
+                    <a href="#optimise-website" class="toc-link">7. Website SEO Practices</a>
+                    <a href="#google-maps" class="toc-link">8. Google Maps &amp; Local SEO</a>
+                    <a href="#why-both" class="toc-link">9. Why You Need Both</a>
+                    <a href="#business-benefits" class="toc-link">10. Benefits of Ranking</a>
+                    <a href="#ameetech-seo-services" class="toc-link">11. Our SEO Services</a>
+                    <a href="#how-we-help" class="toc-link">12. 6-Stage SEO Process</a>
+                    <a href="#faq" class="toc-link">13. FAQs</a>
                 </nav>
             </div>
 
@@ -705,7 +1002,7 @@
           "url": "https://ameetechnology.com.ng/blog/how-to-make-your-business-rank-on-google-nigeria/",
           "mainEntityOfPage": "https://ameetechnology.com.ng/blog/how-to-make-your-business-rank-on-google-nigeria/",
           "datePublished": "2026-12-07T11:45:00+01:00",
-          "dateModified": "2026-12-07T11:45:00+01:00",
+          "dateModified": "2026-12-07T12:00:00+01:00",
           "inLanguage": "en-US",
           "author": {
             "@type": "Person",
