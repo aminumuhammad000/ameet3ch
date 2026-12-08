@@ -115,7 +115,7 @@
         padding: 1.25rem 1.5rem;
         box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(108, 43, 217, 0.35);
         z-index: 99999;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         display: flex;
         flex-direction: column;
         gap: 1rem;
@@ -206,6 +206,15 @@
         color: #ffffff;
       }
 
+      .amee-btn:focus-visible,
+      .amee-modal-close:focus-visible {
+        outline: 2px solid #a855f7;
+        outline-offset: 2px;
+      }
+      .amee-switch input:focus-visible + .amee-slider {
+        outline: 2px solid #6C2BD9;
+        outline-offset: 2px;
+      }
       /* Modal Overlay */
       #amee-cookie-modal-overlay {
         position: fixed;
@@ -233,7 +242,7 @@
         border-radius: 16px;
         padding: 1.75rem;
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
       }
       .amee-modal-header {
         display: flex;
@@ -371,7 +380,6 @@
 
     var banner = document.createElement('aside');
     banner.id = 'amee-cookie-banner';
-    banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie Consent Preferences');
 
     banner.innerHTML = `
@@ -493,13 +501,54 @@
       </div>
     `;
 
+    var previouslyFocused = document.activeElement;
     document.body.appendChild(overlay);
 
-    function closeModal() {
-      overlay.remove();
+    var modal = document.getElementById('amee-cookie-modal');
+    var closeBtn = overlay.querySelector('.amee-modal-close');
+
+    function getFocusableElements() {
+      return Array.prototype.slice.call(
+        modal.querySelectorAll('button, [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')
+      );
     }
 
-    overlay.querySelector('.amee-modal-close').addEventListener('click', closeModal);
+    function keydownHandler(e) {
+      if (!document.getElementById('amee-cookie-modal-overlay')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    }
+
+    function closeModal() {
+      document.removeEventListener('keydown', keydownHandler);
+      overlay.remove();
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function' && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    closeBtn.focus();
 
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) {
@@ -507,12 +556,7 @@
       }
     });
 
-    document.addEventListener('keydown', function escHandler(e) {
-      if (e.key === 'Escape' && document.getElementById('amee-cookie-modal-overlay')) {
-        closeModal();
-        document.removeEventListener('keydown', escHandler);
-      }
-    });
+    document.addEventListener('keydown', keydownHandler);
 
     document.getElementById('amee-modal-reject').addEventListener('click', function () {
       saveConsent(false, false, false);

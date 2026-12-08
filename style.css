@@ -6,6 +6,15 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
   --txt-color1: #2d2d2d;
   /* --txt-color2: #6C2BD9; */
@@ -19,13 +28,13 @@
   --scondary-color-hover: #581cba;
   --scondary-color-bg: #f3e8ff;
   --hover-color: #28e7db;
-  --primary-text: "Inter", "Montserrat", sans-serif;
-  --secondary-text: "Inter", "Poppins", sans-serif;
-  --paragrph-text: "Inter", "Poppins", sans-serif;
-  --cta-text: "Inter", "Montserrat", sans-serif;
-  --navigation-text: "Inter", "Poppins", sans-serif;
-  --service-des-text: "Inter", "Poppins", sans-serif;
-  --blog-text: "Inter", "Poppins", sans-serif;
+  --primary-text: "Inter", "Inter Fallback", "Montserrat", sans-serif;
+  --secondary-text: "Inter", "Inter Fallback", "Poppins", sans-serif;
+  --paragrph-text: "Inter", "Inter Fallback", "Poppins", sans-serif;
+  --cta-text: "Inter", "Inter Fallback", "Montserrat", sans-serif;
+  --navigation-text: "Inter", "Inter Fallback", "Poppins", sans-serif;
+  --service-des-text: "Inter", "Inter Fallback", "Poppins", sans-serif;
+  --blog-text: "Inter", "Inter Fallback", "Poppins", sans-serif;
 }
 
 html {
@@ -1590,6 +1599,7 @@ main .team-members .card a {
   margin-top: 1px;
 }
 
+.location-text h3,
 .location-text h4 {
   font-size: 0.92rem;
   font-weight: 500;
@@ -3486,6 +3496,7 @@ header:not(.article-hero) nav .menu.active i.fa-xmark {
   flex-direction: column;
 }
 
+.toolkit-card-body h3,
 .toolkit-card-body h4 {
   font-size: 0.95rem;
   font-weight: 600;
@@ -3496,6 +3507,7 @@ header:not(.article-hero) nav .menu.active i.fa-xmark {
   justify-content: space-between;
 }
 
+.toolkit-card-body h3 i.fa-arrow-up-right,
 .toolkit-card-body h4 i.fa-arrow-up-right {
   font-size: 0.8rem;
   color: #94a3b8;
@@ -3504,6 +3516,7 @@ header:not(.article-hero) nav .menu.active i.fa-xmark {
   transition: all 0.2s ease;
 }
 
+.toolkit-feature-card:hover .toolkit-card-body h3 i.fa-arrow-up-right,
 .toolkit-feature-card:hover .toolkit-card-body h4 i.fa-arrow-up-right {
   opacity: 1;
   transform: translate(0, 0);

@@ -86,9 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Track Article View
     const pageArticleTitle = document.querySelector('h1')?.textContent.trim() || document.title;
+    const pageArticleCategory = document.querySelector('meta[property="article:section"]')?.getAttribute('content') || 'Blog';
     trackEvent('article_view', {
         article_title: pageArticleTitle,
-        category: 'Business Growth & Marketing',
+        category: pageArticleCategory,
         author: 'Aminu Muhammad'
     });
 
@@ -232,10 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
         let activeFilter = 'all';
 
         const filterGroups = {
-            engineering: ['software', 'ai', 'web engineering', 'website planning', 'automation', 'productivity'],
-            marketing: ['seo', 'marketing', 'whatsapp', 'sme growth', 'digital solutions'],
-            commerce: ['e-commerce', 'ecommerce', 'retail', 'fintech', 'telecom', 'vtu'],
-            stories: ['partnership', 'events', 'founder story', 'drone', 'edtech', 'community']
+            'software-ai': ['software & ai'],
+            'digital-business': ['digital business'],
+            'ecommerce-fintech': ['e-commerce & fintech'],
+            'marketing-seo': ['marketing & seo'],
+            'business-operations': ['business operations'],
+            'tech-innovation': ['technology & innovation']
         };
 
         const cardMatchesGroup = (categoryText, group) => {
