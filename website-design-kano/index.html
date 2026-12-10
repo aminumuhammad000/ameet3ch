@@ -47,10 +47,11 @@
     <link rel="stylesheet" href="/blog.css?v=20261204">
 
     <style>
-      .article-hero {
-        background: #ffffff;
-        padding-bottom: 36px;
-        border-bottom: 1px solid #e2e8f0;
+      .related-articles-section {
+        max-width: 1180px;
+        margin: 36px auto 48px;
+        padding: 28px clamp(20px, 4vw, 48px) 0;
+        box-sizing: border-box;
       }
       .kano-compact-grid {
         display: grid;
@@ -305,6 +306,13 @@
 <body>
     <!-- Reading Progress Bar -->
     <div id="reading-progress"></div>
+
+    <!-- Background Decorative Blobs -->
+    <div class="blob-wrapper">
+        <div class="bg-blob blob-purple"></div>
+        <div class="bg-blob blob-pink"></div>
+        <div class="bg-blob blob-blue"></div>
+    </div>
 
     <!-- Header Navigation -->
     <header>
@@ -803,14 +811,14 @@
 
     <!-- Footer -->
     <footer>
-        <div class="footer-grid">
+        <div class="footer-container">
             <div class="footer-col brand-col">
-                <div class="footer-logo">
-                    <img src="/images/ameelogo.png" alt="Amee Technology Logo" width="44" height="44">
-                    <span>Amee Technology</span>
+                <div class="logo">
+                    <img src="/images/ameelogo.png" alt="Amee Technology Logo" width="45" height="45">
+                    <span class="logo-text">Amee Technology</span>
                 </div>
                 <p>Empowering Nigerian and global businesses with world-class software engineering, business websites, e-commerce storefronts, AI automation, and SEO solutions.</p>
-                <div class="social-icons">
+                <div class="social-links">
                     <a href="https://wa.me/2348100015498" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                     <a href="https://www.linkedin.com/in/aminu-muhammad-ameetech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                     <a href="mailto:support@ameetechnology.com.ng" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
