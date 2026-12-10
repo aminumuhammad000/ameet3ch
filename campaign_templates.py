@@ -69,7 +69,7 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
 </ul>
 <p>Whether you need a fresh commercial portal or an upgrade from an outdated site, our engineering team in Kano is ready to build a solution that scales your revenue.</p>
 <p style="text-align: center;">
-  <a href="https://ameetechnology.com.ng/services/business-portals.html" class="cta-btn">Explore Web Development Solutions</a>
+  <a href="https://ameetechnology.com.ng/services/business-portals" class="cta-btn">Explore Web Development Solutions</a>
 </p>
 <p>Best regards,<br><strong>Aminu Muhammad</strong><br>Lead Architect, Amee Technology</p>"""
     },
@@ -117,7 +117,7 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
   <li><strong>Conversion Rate Optimization:</strong> Ensuring ranking visitors convert into paying customers.</li>
 </ol>
 <p style="text-align: center;">
-  <a href="https://ameetechnology.com.ng/services/growth-marketing.html" class="cta-btn">Discover Our SEO Methodologies</a>
+  <a href="https://ameetechnology.com.ng/services/growth-marketing" class="cta-btn">Discover Our SEO Methodologies</a>
 </p>
 <p>To your organic growth,<br><strong>Amee Technology SEO Desk</strong></p>"""
     },
@@ -165,7 +165,7 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
   <li>Connects seamlessly to bank APIs, SMS gateways, and internal databases.</li>
 </ul>
 <p style="text-align: center;">
-  <a href="https://ameetechnology.com.ng/services/custom-software.html" class="cta-btn">Discuss Your Software Requirements</a>
+  <a href="https://ameetechnology.com.ng/services/custom-software" class="cta-btn">Discuss Your Software Requirements</a>
 </p>
 <p>Sincerely,<br><strong>Aminu Muhammad</strong> &bull; Amee Technology</p>"""
     },
@@ -188,7 +188,7 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
 </ul>
 <p>Integrated officially through Meta's Cloud API to safeguard your phone number against bans.</p>
 <p style="text-align: center;">
-  <a href="https://ameetechnology.com.ng/services/ai-automation.html" class="cta-btn">See AI Automation in Action</a>
+  <a href="https://ameetechnology.com.ng/services/ai-automation" class="cta-btn">See AI Automation in Action</a>
 </p>
 <p>To your efficiency,<br>The Amee Technology AI Automation Lab</p>"""
     },

@@ -48,21 +48,23 @@ const LEGACY_REDIRECTS = new Map([
   ['/pages/best-startup-developer-kano.html', '/services/custom-software'],
   ['/pages/best-freelance-developer-kano', '/services/custom-software'],
   ['/pages/best-freelance-developer-kano.html', '/services/custom-software'],
+  ['/blog/software-development-companies-in-kano', '/software-development-companies-in-kano/'],
+  ['/blog/software-development-companies-in-kano/index.html', '/software-development-companies-in-kano/'],
 ]);
+
+const PRIMARY_HOST = 'ameetechnology.com.ng';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-
-    // 1. Enforce HTTPS redirect (only on production domain)
-    if (url.protocol === 'http:' && url.hostname === 'ameetechnology.com.ng') {
-      url.protocol = 'https:';
-      return Response.redirect(url.toString(), 301);
-    }
+    const isProdHost = url.hostname === PRIMARY_HOST || url.hostname === `www.${PRIMARY_HOST}`;
+    const canonicalOrigin = isProdHost ? `https://${PRIMARY_HOST}` : url.origin;
+    const needsHostOrSchemeRedirect =
+      (url.protocol === 'http:' && isProdHost) || url.hostname === `www.${PRIMARY_HOST}`;
 
     const normalizedPath = url.pathname.replace(/\/+$/, '') || '/';
 
-    // 2. Return HTTP 410 Gone for retired blog articles (including nested paths)
+    // 1. Return HTTP 410 Gone for retired blog articles (including nested paths)
     const isRetired = RETIRED_BLOG_SLUGS.some(
       (slug) => normalizedPath === slug || normalizedPath.startsWith(`${slug}/`)
     );
@@ -80,13 +82,37 @@ export default {
       });
     }
 
-    // 3. Return HTTP 301 for legacy /pages/best-*-kano URLs
+    // 2. Return HTTP 301 for legacy /pages/best-*-kano and consolidated duplicate URLs
     const redirectTarget = LEGACY_REDIRECTS.get(normalizedPath);
     if (redirectTarget) {
-      return Response.redirect(new URL(redirectTarget, url.origin).toString(), 301);
+      const targetUrl = new URL(redirectTarget, canonicalOrigin);
+      targetUrl.search = url.search;
+      return Response.redirect(targetUrl.toString(), 301);
     }
 
-    // 4. Serve static assets (including _headers and 404.html handling)
-    return env.ASSETS.fetch(request);
+    // 3. Serve static assets and upgrade any 307/302 asset normalization redirects
+    // (trailing slashes, .html, /index.html) to permanent 301 redirects
+    const assetRequest = needsHostOrSchemeRedirect
+      ? new Request(new URL(url.pathname + url.search, canonicalOrigin), request)
+      : request;
+    const assetRes = await env.ASSETS.fetch(assetRequest);
+
+    if (assetRes.status === 307 || assetRes.status === 302) {
+      const loc = assetRes.headers.get('Location');
+      if (loc) {
+        const targetUrl = new URL(loc, canonicalOrigin);
+        if (!targetUrl.search && url.search) {
+          targetUrl.search = url.search;
+        }
+        return Response.redirect(targetUrl.toString(), 301);
+      }
+    }
+
+    if (needsHostOrSchemeRedirect) {
+      const targetUrl = new URL(url.pathname + url.search, canonicalOrigin);
+      return Response.redirect(targetUrl.toString(), 301);
+    }
+
+    return assetRes;
   },
 };
