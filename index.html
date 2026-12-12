@@ -104,6 +104,50 @@
     }
     </script>
     <meta name="google-adsense-account" content="ca-pub-3348877456530948">
+    <style>
+        header:not(.article-hero) nav .logo-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            line-height: 1;
+        }
+        .header-rc-badge {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            margin-left: 1px;
+            padding: 3px 7px;
+            border: 1px solid rgba(108, 43, 217, 0.22);
+            border-radius: 999px;
+            background: rgba(108, 43, 217, 0.07);
+            color: #581cba;
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.055em;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .footer-registration {
+            margin-top: 2px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.78rem;
+            letter-spacing: 0.035em;
+        }
+        @media (max-width: 480px) {
+            header:not(.article-hero) nav .logo img {
+                width: 42px;
+                height: 42px;
+            }
+            header:not(.article-hero) nav .logo-text {
+                font-size: 0.95rem;
+            }
+            .header-rc-badge {
+                font-size: 0.56rem;
+                padding: 2px 6px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -135,7 +179,10 @@
         <nav>
             <div class="logo">
                 <img src="images/ameelogo-100w.webp" srcset="images/ameelogo-100w.webp 100w, images/ameelogo.webp 500w" sizes="50px" alt="logo of amee technology" width="50" height="50">
-                <span class="logo-text">Amee Technology</span>
+                <span class="logo-copy">
+                    <span class="logo-text">Amee Technology</span>
+                    <span class="header-rc-badge">RC 10067046</span>
+                </span>
             </div>
             <ul>
                 <li><a href="#about" title="About Amee Technology Ltd">About</a></li>
@@ -1263,56 +1310,34 @@
                     </div>
 
                     <div class="contact-methods-row">
-                        <a href="tel:+2348100015498" class="contact-btn call-btn"><i class="fa-solid fa-phone"></i> +234
-                            810 001 5498</a>
-                        <a href="https://wa.me/2348100015498?text=Hi%20Amee%20Technology%21"
-                            class="contact-btn whatsapp-btn" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat
-                            on WhatsApp</a>
+                        <a href="tel:+2348100015498" class="contact-btn call-btn"><i class="fa-solid fa-phone"></i></a>
+                        <a href="mailto:support@ameetechnology.com.ng" class="contact-btn email-btn"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://wa.me/2348100015498" target="_blank" rel="noopener noreferrer" class="contact-btn whatsapp-btn"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="faq">
+        <!-- FAQs Section -->
+        <section class="section" id="faqs">
             <div class="services-header">
-                <span class="section-tag-badge">FAQ</span>
+                <span class="section-tag-badge">Have Questions?</span>
                 <h2>Frequently Asked Questions</h2>
-                <p>Everything you need to know about our services, methodologies, and scaling process.</p>
+                <p>Common inquiries about our services, processes, and policies.</p>
             </div>
 
-            <div class="faq-accordion-group">
-                <details class="faq-item" open>
-                    <summary>What services does Amee Technology Ltd actually offer?</summary>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is your project development process?</summary>
                     <div class="faq-content">
-                        <p>We provide a premium suite of digital services designed for scale and impact:</p>
-                        <ul>
-                            <li>Custom Software & App Development</li>
-                            <li>AI Systems & Business Workflow Automation</li>
-                            <li>Digital Portals (E-learning, POS, VTU, Billing)</li>
-                            <li>Professional Branding & UI/UX Design</li>
-                            <li>Commercial Videography & Social Media Management</li>
-                        </ul>
+                        <p>We follow an agile development process: Discovery & Planning, Design, Development, Testing, Deployment, and Maintenance.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary>How long does a custom software project typically take?</summary>
+                    <summary>How do you ensure project quality?</summary>
                     <div class="faq-content">
-                        <p>Timelines depend strictly on project scope. Simple landing pages usually take 1-2 weeks.
-                            Medium projects like e-commerce or CRM portals range from 4-8 weeks. Custom enterprise
-                            platforms with AI integrations can take 8+ weeks.</p>
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>What technologies do you use in your development stack?</summary>
-                    <div class="faq-content">
-                        <p>We utilize industry-level tools optimized for speed and security:</p>
-                        <ul>
-                            <li><strong>Frontend:</strong> React, Next.js, Flutter, modern HTML/CSS</li>
-                            <li><strong>Backend:</strong> Node.js, Express, PHP, Laravel</li>
-                            <li><strong>Databases:</strong> PostgreSQL, MongoDB, MySQL, Firebase</li>
-                        </ul>
+                        <p>We ensure quality through rigorous testing, code reviews, and adherence to best practices and standards.</p>
                     </div>
                 </details>
 
@@ -1428,6 +1453,7 @@
         <!-- Bottom bar -->
         <div class="footer-bottom">
             <p>&copy; 2026 Amee Technology Ltd. All rights reserved.</p>
+            <p class="footer-registration">RC 10067046</p>
             <p class="footer-made">Crafted with <i class="fa-solid fa-heart" style="color:#a855f7"></i> in Nigeria</p>
         </div>
     </footer>
