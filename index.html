@@ -21,7 +21,6 @@
     <link rel="canonical" href="https://ameetechnology.com.ng/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
@@ -133,12 +132,6 @@
 
     <!-- star of the header element -->
     <header class="home-hero-header">
-        <!-- Ambient Hero Video Background -->
-        <div class="hero-video-container" aria-hidden="true">
-            <video class="hero-video-media" autoplay loop muted playsinline preload="none" poster="images/hero-poster.webp" data-src="hero.mp4"></video>
-            <div class="hero-video-backdrop"></div>
-        </div>
-
         <div class="mobile">
             <ul>
                 <li><a href="#about" class="nav" title="About Amee Technology Ltd">About</a></li>
@@ -1191,18 +1184,6 @@
     <script src="script.js" defer></script>
     <script>
       (function () {
-        // Lazy-load desktop hero video after initial paint
-        window.addEventListener('load', function () {
-          var v = document.querySelector('.hero-video-media[data-src]');
-          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-          if (v && window.innerWidth > 768 && !(conn && conn.saveData)) {
-            setTimeout(function () {
-              v.src = v.getAttribute('data-src');
-              v.load();
-              v.play().catch(function () {});
-            }, 1200);
-          }
-        });
         // Defer Botpress chat widget until interaction or idle
         var bpLoaded = false;
         function loadBotpress() {
