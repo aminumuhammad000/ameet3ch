@@ -271,24 +271,6 @@ class TestSecurityHeaders(unittest.TestCase):
         self.assertIn('Referrer-Policy = "strict-origin-when-cross-origin"', content)
         self.assertIn('Content-Security-Policy =', content)
 
-    def test_toolkits_security_headers(self):
-        toml_path = os.path.join(REPO_ROOT, "toolkits", "netlify.toml")
-        headers_path = os.path.join(REPO_ROOT, "toolkits", "public", "_headers")
-        
-        self.assertTrue(os.path.exists(toml_path), "toolkits/netlify.toml must exist")
-        self.assertTrue(os.path.exists(headers_path), "toolkits/public/_headers must exist")
-
-        with open(toml_path, "r", encoding="utf-8") as f:
-            t_content = f.read()
-        with open(headers_path, "r", encoding="utf-8") as f:
-            h_content = f.read()
-
-        for content in [t_content, h_content]:
-            self.assertIn("nosniff", content)
-            self.assertIn("strict-origin-when-cross-origin", content)
-            self.assertIn("DENY", content)
-            self.assertIn("Content-Security-Policy", content)
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,12 +1,8 @@
 # Dependencies
 node_modules/
-toolkits/node_modules/
 
 # Next.js Build Outputs
 .next/
-toolkits/.next/
-toolkits/out/
-toolkits/build/
 
 # Python Cache
 __pycache__/
@@ -20,6 +16,4 @@ __pycache__/
 *.sqlite
 *.sqlite3
 .vercel
-toolkits/.vercel
 *.tsbuildinfo
-toolkits/next-env.d.ts

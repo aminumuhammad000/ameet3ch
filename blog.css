@@ -2385,11 +2385,6 @@ nav a.nav:hover {
   border-left: 4px solid #6C2BD9;
 }
 
-.toolkits-card {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
 .consultation-card {
   background: #ffffff;
   border: 1px solid #e5e7eb;
